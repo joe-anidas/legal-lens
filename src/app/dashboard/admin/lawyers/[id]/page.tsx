@@ -224,7 +224,7 @@ export default function LawyerDetailPage() {
 
   if (loading || isLoading) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <div className="flex items-center justify-center py-20">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -237,7 +237,7 @@ export default function LawyerDetailPage() {
   }
 
   return (
-    <div className="container mx-auto py-8 max-w-5xl">
+    <div className="page max-w-5xl">
       {/* Header */}
       <div className="mb-6">
         <Button
@@ -245,13 +245,13 @@ export default function LawyerDetailPage() {
           onClick={() => router.push('/dashboard/admin')}
           className="mb-4"
         >
-          <ArrowLeft className="mr-2 h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" />
           Back to Admin Dashboard
         </Button>
         
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-4xl font-bold mb-2">Lawyer Details</h1>
+            <h1 className="page-title">Lawyer Details</h1>
             <p className="text-muted-foreground">Complete profile and verification information</p>
           </div>
           {getStatusBadge(lawyer.verificationStatus)}
@@ -299,7 +299,7 @@ export default function LawyerDetailPage() {
                     <span>{lawyer.currency} {lawyer.hourlyRate}/hour</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Star className="h-4 w-4 text-yellow-500 fill-yellow-500" />
+                    <Star className="h-4 w-4 fill-chart-3 text-chart-3" />
                     <span>{lawyer.rating.toFixed(1)} ({lawyer.reviewCount} reviews)</span>
                   </div>
                 </div>
@@ -399,7 +399,7 @@ export default function LawyerDetailPage() {
                       size="sm"
                       onClick={() => window.open(url, '_blank')}
                     >
-                      <ExternalLink className="mr-2 h-4 w-4" />
+                      <ExternalLink className="h-4 w-4" />
                       View
                     </Button>
                     <Button
@@ -407,7 +407,7 @@ export default function LawyerDetailPage() {
                       size="sm"
                       onClick={() => downloadDocument(url, index)}
                     >
-                      <Download className="mr-2 h-4 w-4" />
+                      <Download className="h-4 w-4" />
                       Download
                     </Button>
                   </div>
@@ -428,8 +428,8 @@ export default function LawyerDetailPage() {
           <CardContent className="space-y-4">
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                  <UserIcon className="h-4 w-4 text-blue-600" />
+                <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+                  <UserIcon className="h-4 w-4 text-primary" />
                 </div>
                 <div>
                   <p className="font-medium">Profile Created</p>
@@ -439,8 +439,8 @@ export default function LawyerDetailPage() {
 
               {lawyer.verificationRequestedAt && (
                 <div className="flex items-start gap-3">
-                  <div className="h-8 w-8 rounded-full bg-yellow-100 flex items-center justify-center flex-shrink-0">
-                    <Clock className="h-4 w-4 text-yellow-600" />
+                  <div className="h-8 w-8 rounded-full bg-warning-muted flex items-center justify-center flex-shrink-0">
+                    <Clock className="h-4 w-4 text-warning" />
                   </div>
                   <div>
                     <p className="font-medium">Verification Requested</p>
@@ -452,12 +452,12 @@ export default function LawyerDetailPage() {
               {lawyer.verificationCompletedAt && (
                 <div className="flex items-start gap-3">
                   <div className={`h-8 w-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                    lawyer.verificationStatus === 'approved' ? 'bg-green-100' : 'bg-red-100'
+                    lawyer.verificationStatus === 'approved' ? 'bg-success-muted' : 'bg-destructive/10'
                   }`}>
                     {lawyer.verificationStatus === 'approved' ? (
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-success" />
                     ) : (
-                      <XCircle className="h-4 w-4 text-red-600" />
+                      <XCircle className="h-4 w-4 text-destructive" />
                     )}
                   </div>
                   <div>
@@ -470,8 +470,8 @@ export default function LawyerDetailPage() {
               )}
 
               <div className="flex items-start gap-3">
-                <div className="h-8 w-8 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
-                  <Clock className="h-4 w-4 text-gray-600" />
+                <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+                  <Clock className="h-4 w-4 text-muted-foreground" />
                 </div>
                 <div>
                   <p className="font-medium">Last Updated</p>
@@ -583,7 +583,7 @@ export default function LawyerDetailPage() {
             >
               {isActioning ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Processing...
                 </>
               ) : (

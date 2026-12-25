@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { 
+import { Star, 
   ShieldCheck, 
   Mail, 
   Phone, 
@@ -89,7 +89,7 @@ export default function LawyerProfilePage() {
   // Show loading while checking auth
   if (loading || isLoading) {
     return (
-      <div className="container mx-auto py-8 space-y-6">
+      <div className="page space-y-6">
         <div className="flex items-center justify-center py-20">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -100,7 +100,7 @@ export default function LawyerProfilePage() {
   // Show access denied message
   if (!user || (userRole !== 'lawyer' && userRole !== 'admin')) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription className="ml-2">
@@ -113,7 +113,7 @@ export default function LawyerProfilePage() {
 
   if (!lawyerProfile) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <Alert>
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription className="ml-2">
@@ -127,7 +127,7 @@ export default function LawyerProfilePage() {
   const verificationStatus = lawyerProfile.verificationStatus || 'none';
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="page">
       {/* Header */}
       <div className="mb-8">
         <Button
@@ -135,13 +135,13 @@ export default function LawyerProfilePage() {
           onClick={() => router.back()}
           className="mb-4"
         >
-          <ArrowLeft className="mr-2 h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" />
           Back to Dashboard
         </Button>
 
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col items-start gap-5 md:flex-row md:justify-between">
           <div className="flex items-center gap-6">
-            <Avatar className="h-24 w-24 border-4 border-primary">
+            <Avatar className="h-24 w-24 border">
               <AvatarImage 
                 src={lawyerProfile.profilePhoto || user?.photoURL || ''} 
                 alt={lawyerProfile.name || 'Lawyer'} 
@@ -153,20 +153,20 @@ export default function LawyerProfilePage() {
             
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-4xl font-bold">{lawyerProfile.name}</h1>
+                <h1 className="page-title">{lawyerProfile.name}</h1>
                 {verificationStatus === 'approved' && (
-                  <Badge className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-1">
+                  <Badge variant="success" className="gap-1">
                     <ShieldCheck className="h-4 w-4" />
                     Verified
                   </Badge>
                 )}
               </div>
-              <p className="text-muted-foreground text-lg">{lawyerProfile.email}</p>
+              <p className="text-muted-foreground">{lawyerProfile.email}</p>
             </div>
           </div>
 
           <Button onClick={() => router.push('/settings')}>
-            <Edit className="mr-2 h-4 w-4" />
+            <Edit className="h-4 w-4" />
             Edit Profile
           </Button>
         </div>
@@ -282,7 +282,7 @@ export default function LawyerProfilePage() {
                     className="w-full justify-start"
                     onClick={() => window.open(docUrl, '_blank')}
                   >
-                    <FileText className="h-4 w-4 mr-2" />
+                    <FileText className="h-4 w-4" />
                     Verification Document {index + 1}
                   </Button>
                 ))}
@@ -318,7 +318,7 @@ export default function LawyerProfilePage() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <div className="text-3xl font-bold">{lawyerProfile.rating.toFixed(1)}</div>
-                    <div className="text-yellow-500">★★★★★</div>
+                    <Star aria-hidden="true" className="h-5 w-5 fill-chart-3 text-chart-3" />
                   </div>
                   <p className="text-sm text-muted-foreground">
                     Based on {lawyerProfile.reviewCount || 0} reviews
@@ -329,13 +329,13 @@ export default function LawyerProfilePage() {
           )}
 
           {/* Verification Status */}
-          <Card className={verificationStatus === 'approved' ? 'border-green-500' : verificationStatus === 'pending' ? 'border-yellow-500' : 'border-red-500'}>
+          <Card className={verificationStatus === 'approved' ? 'border-success/40' : verificationStatus === 'pending' ? 'border-warning/40' : 'border-destructive/40'}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <ShieldCheck className={`h-5 w-5 ${
-                  verificationStatus === 'approved' ? 'text-green-600' : 
-                  verificationStatus === 'pending' ? 'text-yellow-600' : 
-                  'text-red-600'
+                  verificationStatus === 'approved' ? 'text-success' : 
+                  verificationStatus === 'pending' ? 'text-warning' : 
+                  'text-destructive'
                 }`} />
                 Verification Status
               </CardTitle>
@@ -343,11 +343,10 @@ export default function LawyerProfilePage() {
             <CardContent>
               <Badge 
                 variant={
-                  verificationStatus === 'approved' ? 'default' : 
-                  verificationStatus === 'pending' ? 'secondary' : 
+                  verificationStatus === 'approved' ? 'success' : 
+                  verificationStatus === 'pending' ? 'warning' : 
                   'destructive'
                 }
-                className={verificationStatus === 'approved' ? 'bg-green-600 hover:bg-green-700' : ''}
               >
                 {verificationStatus === 'approved' ? 'Verified' : 
                  verificationStatus === 'pending' ? 'Pending Review' : 

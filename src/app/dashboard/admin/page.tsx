@@ -219,7 +219,7 @@ export default function AdminDashboardPage() {
                   router.push(`/dashboard/admin/lawyers/${lawyer.id}`);
                 }}
               >
-                <ExternalLink className="mr-2 h-4 w-4" />
+                <ExternalLink className="h-4 w-4" />
                 Review Details
               </Button>
             </div>
@@ -235,7 +235,7 @@ export default function AdminDashboardPage() {
                   router.push(`/dashboard/admin/lawyers/${lawyer.id}`);
                 }}
               >
-                <ExternalLink className="mr-2 h-4 w-4" />
+                <ExternalLink className="h-4 w-4" />
                 View Details
               </Button>
             </div>
@@ -247,7 +247,7 @@ export default function AdminDashboardPage() {
 
   if (loading || isLoading) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <div className="flex items-center justify-center py-20">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -276,14 +276,13 @@ export default function AdminDashboardPage() {
   const rejectedRequests = filterLawyers(verificationRequests.filter(r => r.verificationStatus === 'rejected'));
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="page">
       <div className="mb-8 space-y-4">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-8 w-8 text-green-600" />
-            <h1 className="text-4xl font-bold">Admin Dashboard</h1>
+            <h1 className="page-title">Admin Dashboard</h1>
           </div>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-muted-foreground">
             Manage lawyer verification requests and system administration
           </p>
         </div>
@@ -324,7 +323,7 @@ export default function AdminDashboardPage() {
           <Search className="h-4 w-4" />
           <AlertDescription>
             Showing results for: <strong>{searchQuery}</strong>
-            {' · '}
+            {'. '}
             Found {pendingRequests.length + approvedRequests.length + rejectedRequests.length} lawyer(s)
           </AlertDescription>
         </Alert>
@@ -460,7 +459,7 @@ export default function AdminDashboardPage() {
             >
               {actioningId ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Processing...
                 </>
               ) : (

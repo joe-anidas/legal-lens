@@ -76,7 +76,7 @@ export default function ChatPage() {
 
   if (!user) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <Card>
           <CardContent className="py-8 text-center">
             <p className="text-muted-foreground">Please sign in to access this chat</p>
@@ -88,7 +88,7 @@ export default function ChatPage() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto py-8 space-y-6">
+      <div className="page space-y-6">
         <Skeleton className="h-10 w-64" />
         <Card>
           <CardContent className="py-6 space-y-4">
@@ -103,7 +103,7 @@ export default function ChatPage() {
 
   if (error || !session) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <Card>
           <CardContent className="py-12 text-center space-y-4">
             <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
@@ -125,14 +125,14 @@ export default function ChatPage() {
   const userRole = session.participants.userId === user.uid ? "user" : "lawyer";
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="page">
       <div className="mb-4 sm:mb-6">
         <Button
           variant="ghost"
           onClick={() => router.back()}
           className="hover:bg-muted"
         >
-          <ArrowLeft className="mr-2 h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" />
           Back to Consultations
         </Button>
       </div>

@@ -259,7 +259,7 @@ export function ChatInterface({
         lawyerEmail: currentUserEmailAddress || "",
         startTime: meetDate.toISOString(),
         duration: parseInt(meetDuration),
-        description: `ClarityDocs legal consultation session.`,
+        description: `LegalLens legal consultation session.`,
       });
 
       if (!meetingResult.success || !meetingResult.meetLink) {
@@ -389,7 +389,7 @@ export function ChatInterface({
 
   return (
     <>
-      <Card className="flex flex-col h-[calc(100vh-12rem)] max-h-[800px] min-h-[500px] shadow-lg">
+      <Card className="flex flex-col h-[calc(100dvh-12rem)] max-h-[800px] min-h-[500px]">
         <CardHeader className="border-b bg-muted/30 px-6 py-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -408,12 +408,12 @@ export function ChatInterface({
                 <CardDescription className="text-xs">
                   {session.status === "active" ? (
                     <span className="flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+                      <span className="h-2 w-2 rounded-full bg-success" />
                       Active Session
                     </span>
                   ) : (
                     <span className="flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-full bg-gray-400" />
+                      <span className="h-2 w-2 rounded-full bg-muted-foreground" />
                       Session Closed
                     </span>
                   )}
@@ -452,7 +452,7 @@ export function ChatInterface({
                         }}
                         className="hidden sm:flex"
                       >
-                        <Video className="sm:mr-2 h-4 w-4" />
+                        <Video className="h-4 w-4" />
                         <span className="hidden sm:inline">Schedule Meet</span>
                       </Button>
                       <Button
@@ -497,7 +497,7 @@ export function ChatInterface({
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
                       <>
-                        <X className="sm:mr-2 h-4 w-4" />
+                        <X className="h-4 w-4" />
                         <span className="hidden sm:inline">Close Session</span>
                       </>
                     )}
@@ -557,7 +557,7 @@ export function ChatInterface({
                   <Avatar className="h-9 w-9 mt-1 flex-shrink-0 border-2 border-border/50">
                     <AvatarFallback className={cn(
                       "text-xs font-medium",
-                      isCurrentUser ? "bg-primary/10 text-primary" : "bg-accent/10 text-accent"
+                      isCurrentUser ? "bg-primary/10 text-primary" : "bg-secondary text-secondary-foreground"
                     )}>
                       {message.senderName
                         .split(" ")
@@ -583,7 +583,7 @@ export function ChatInterface({
                     </div>
                     <div
                       className={cn(
-                        "rounded-2xl px-4 py-2.5 shadow-sm transition-all group-hover:shadow-md",
+                        "rounded-2xl px-4 py-2.5 ",
                         isCurrentUser
                           ? "bg-primary text-primary-foreground rounded-tr-sm"
                           : "bg-muted border border-border/50 rounded-tl-sm"
@@ -653,6 +653,7 @@ export function ChatInterface({
                 size="icon"
                 onClick={() => fileInputRef.current?.click()}
                 title="Attach Document"
+                aria-label="Attach document"
                 className="flex-shrink-0 h-10 w-10"
               >
                 <Paperclip className="h-4 w-4" />
@@ -676,7 +677,8 @@ export function ChatInterface({
                   type="submit"
                   size="icon"
                   disabled={!newMessage.trim() || isSending}
-                  className="absolute right-2 bottom-2 h-8 w-8 rounded-full"
+                  aria-label="Send message"
+                  className="absolute bottom-1 right-1 h-8 w-8"
                 >
                   {isSending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -745,12 +747,12 @@ export function ChatInterface({
                 <option value="120">2 hours</option>
               </select>
             </div>
-            <div className="rounded-lg bg-blue-50 dark:bg-blue-950/30 p-4 border border-blue-200 dark:border-blue-900">
+            <div className="rounded-lg bg-muted p-4">
               <div className="flex gap-2">
-                <Video className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+                <Video className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                 <div className="text-sm">
-                  <p className="font-medium text-blue-900 dark:text-blue-100">Meeting Link</p>
-                  <p className="text-blue-700 dark:text-blue-300 mt-1">
+                  <p className="font-medium text-foreground">Meeting Link</p>
+                  <p className="text-muted-foreground mt-1">
                     A Google Meet link will be generated and shared in the chat. Both participants can join using this link.
                   </p>
                 </div>
@@ -766,7 +768,7 @@ export function ChatInterface({
               Cancel
             </Button>
             <Button onClick={handleCreateAndSendMeet} disabled={isCreatingMeet || !meetDateTime}>
-              {isCreatingMeet && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isCreatingMeet && <Loader2 className="h-4 w-4 animate-spin" />}
               {isCreatingMeet ? "Creating Meeting..." : "Create & Send Meet Link"}
             </Button>
           </DialogFooter>
@@ -833,7 +835,7 @@ export function ChatInterface({
               Cancel
             </Button>
             <Button onClick={handleSendDocument} disabled={isUploadingDoc}>
-              {isUploadingDoc && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isUploadingDoc && <Loader2 className="h-4 w-4 animate-spin" />}
               Send Document
             </Button>
           </DialogFooter>
@@ -860,7 +862,7 @@ export function ChatInterface({
             >
               {isClosing ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Closing...
                 </>
               ) : (

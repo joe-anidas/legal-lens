@@ -51,20 +51,12 @@ export default function LawyersPage() {
 
   // Memoize loading skeleton to prevent unnecessary re-renders
   const loadingSkeleton = useMemo(() => (
-    <div className="container mx-auto py-8 space-y-6">
+    <div className="page space-y-6">
       <div className="space-y-2">
         <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-4 w-96" />
+        <Skeleton className="h-4 w-96 max-w-full" />
       </div>
-      <Card>
-        <CardContent className="py-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-10" />
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+      <Skeleton className="h-28 rounded-2xl" />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[1, 2, 3, 4, 5, 6].map((i) => (
           <Card key={i}>
@@ -95,11 +87,11 @@ export default function LawyersPage() {
   }
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="page">
       <div className="mb-8 space-y-2">
-        <h1 className="text-4xl font-bold">Find a Lawyer</h1>
-        <p className="text-muted-foreground text-lg">
-          Connect with verified legal professionals for expert consultation
+        <h1 className="page-title">Find a lawyer</h1>
+        <p className="text-muted-foreground">
+          Every lawyer here has been verified. Send a request to start a conversation.
         </p>
       </div>
 

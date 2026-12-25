@@ -8,8 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Search, Filter } from "lucide-react";
+import { Search } from "lucide-react";
 
 interface LawyerListProps {
   lawyers: LawyerProfile[];
@@ -58,27 +57,17 @@ export function LawyerList({ lawyers, onRequestConsultation }: LawyerListProps) 
   return (
     <div className="space-y-6">
       {/* Filters */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Filter className="h-5 w-5" />
-            Filter Lawyers
-          </CardTitle>
-          <CardDescription>
-            Find the perfect lawyer for your needs
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="rounded-2xl bg-muted p-5 sm:p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
             {/* Search */}
             <div className="space-y-2">
               <Label htmlFor="search">Search</Label>
               <div className="relative">
-                <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="search"
-                  placeholder="Name, specialization..."
-                  className="pl-8"
+                  placeholder="Name or specialization"
+                  className="bg-background pl-9"
                   value={filters.searchQuery}
                   onChange={(e) =>
                     setFilters({ ...filters, searchQuery: e.target.value })
@@ -99,7 +88,7 @@ export function LawyerList({ lawyers, onRequestConsultation }: LawyerListProps) 
                   })
                 }
               >
-                <SelectTrigger id="specialization">
+                <SelectTrigger id="specialization" className="bg-background">
                   <SelectValue placeholder="All specializations" />
                 </SelectTrigger>
                 <SelectContent>
@@ -120,6 +109,7 @@ export function LawyerList({ lawyers, onRequestConsultation }: LawyerListProps) 
               </Label>
               <Slider
                 id="rating"
+                className="pt-3"
                 min={0}
                 max={5}
                 step={0.5}
@@ -137,6 +127,7 @@ export function LawyerList({ lawyers, onRequestConsultation }: LawyerListProps) 
               </Label>
               <Slider
                 id="rate"
+                className="pt-3"
                 min={50}
                 max={1000}
                 step={50}
@@ -147,8 +138,7 @@ export function LawyerList({ lawyers, onRequestConsultation }: LawyerListProps) 
               />
             </div>
           </div>
-        </CardContent>
-      </Card>
+      </div>
 
       {/* Results */}
       <div>
@@ -156,11 +146,9 @@ export function LawyerList({ lawyers, onRequestConsultation }: LawyerListProps) 
           Showing {filteredLawyers.length} of {lawyers.length} lawyers
         </div>
         {filteredLawyers.length === 0 ? (
-          <Card>
-            <CardContent className="py-8 text-center text-muted-foreground">
-              No lawyers found matching your criteria. Try adjusting your filters.
-            </CardContent>
-          </Card>
+          <div className="rounded-2xl bg-muted px-6 py-10 text-center text-muted-foreground">
+              No lawyers match these filters. Try a lower rating or a higher rate.
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredLawyers.map((lawyer) => (

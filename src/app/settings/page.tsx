@@ -6,7 +6,6 @@ import { useAuth } from "@/components/auth/auth-provider";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
@@ -15,8 +14,7 @@ import {
   Scale, 
   ShieldCheck, 
   Loader2, 
-  Info,
-  Settings as SettingsIcon 
+  Info
 } from "lucide-react";
 import { doc, updateDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
@@ -65,7 +63,7 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <div className="flex items-center justify-center py-20">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -77,45 +75,13 @@ export default function SettingsPage() {
     return null;
   }
 
-  const getRoleBadge = (role: 'user' | 'lawyer' | 'admin' | null) => {
-    if (role === 'admin') {
-      return (
-        <Badge className="bg-green-100 text-green-700 hover:bg-green-100">
-          <ShieldCheck className="mr-1 h-3 w-3" />
-          Admin
-        </Badge>
-      );
-    }
-    if (role === 'lawyer') {
-      return (
-        <Badge className="bg-purple-100 text-purple-700 hover:bg-purple-100">
-          <Scale className="mr-1 h-3 w-3" />
-          Lawyer
-        </Badge>
-      );
-    }
-    return (
-      <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">
-        <UserIcon className="mr-1 h-3 w-3" />
-        User
-      </Badge>
-    );
-  };
-
-  const getRoleColor = () => {
-    if (userRole === 'admin') return 'ring-4 ring-green-500';
-    if (userRole === 'lawyer') return 'ring-4 ring-purple-500';
-    return 'ring-4 ring-blue-500';
-  };
+  const roleLabel = userRole === 'admin' ? 'Admin' : userRole === 'lawyer' ? 'Lawyer' : 'User';
 
   return (
-    <div className="container mx-auto py-8 max-w-4xl">
+    <div className="page max-w-4xl">
       <div className="mb-8 space-y-2">
-        <div className="flex items-center gap-2">
-          <SettingsIcon className="h-8 w-8" />
-          <h1 className="text-4xl font-bold">Settings</h1>
-        </div>
-        <p className="text-muted-foreground text-lg">
+        <h1 className="page-title">Settings</h1>
+        <p className="text-muted-foreground">
           Manage your account settings and preferences
         </p>
       </div>
@@ -128,7 +94,7 @@ export default function SettingsPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center gap-4">
-            <Avatar className={`h-20 w-20 ${getRoleColor()}`}>
+            <Avatar className="h-16 w-16 border">
               <AvatarImage src={user.photoURL || undefined} />
               <AvatarFallback>
                 {user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}
@@ -137,7 +103,7 @@ export default function SettingsPage() {
             <div className="flex-1">
               <h3 className="text-xl font-semibold">{user.displayName || 'User'}</h3>
               <p className="text-sm text-muted-foreground">{user.email}</p>
-              <div className="mt-2">{getRoleBadge(userRole)}</div>
+              <div className="mt-2"><Badge variant="secondary">{roleLabel}</Badge></div>
             </div>
           </div>
         </CardContent>
@@ -170,26 +136,24 @@ export default function SettingsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* User Option */}
-                <Card className={`cursor-pointer transition-all ${
-                  userRole === 'user' ? 'border-primary border-2' : ''
+                <Card className={`${
+                  userRole === 'user' ? 'border-primary bg-muted' : ''
                 }`}>
                   <CardHeader>
                     <div className="flex items-center gap-2">
-                      <UserIcon className="h-5 w-5 text-blue-600" />
+                      <UserIcon className="h-5 w-5 text-primary" />
                       <CardTitle className="text-lg">User</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <CardDescription className="text-xs">
-                      • Upload & analyze documents<br />
-                      • Browse lawyers<br />
-                      • Request consultations<br />
-                      • Real-time chat
-                    </CardDescription>
+                    <ul className="space-y-1.5 text-sm text-muted-foreground">
+                      <li>Upload & analyze documents</li>
+                      <li>Browse lawyers</li>
+                      <li>Request consultations</li>
+                      <li>Real-time chat</li>
+                    </ul>
                     {userRole === 'user' ? (
-                      <Badge className="w-full justify-center" variant="default">
-                        Current Role
-                      </Badge>
+                      <p className="text-sm font-medium text-primary">Your current role</p>
                     ) : (
                       <Button
                         className="w-full"
@@ -199,7 +163,7 @@ export default function SettingsPage() {
                       >
                         {isUpdating ? (
                           <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            <Loader2 className="h-4 w-4 animate-spin" />
                             Updating...
                           </>
                         ) : (
@@ -211,26 +175,24 @@ export default function SettingsPage() {
                 </Card>
 
                 {/* Lawyer Option */}
-                <Card className={`cursor-pointer transition-all ${
-                  userRole === 'lawyer' ? 'border-primary border-2' : ''
+                <Card className={`${
+                  userRole === 'lawyer' ? 'border-primary bg-muted' : ''
                 }`}>
                   <CardHeader>
                     <div className="flex items-center gap-2">
-                      <Scale className="h-5 w-5 text-purple-600" />
+                      <Scale className="h-5 w-5 text-primary" />
                       <CardTitle className="text-lg">Lawyer</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <CardDescription className="text-xs">
-                      • Professional profile<br />
-                      • Accept consultations<br />
-                      • Lawyer dashboard<br />
-                      • Chat with clients
-                    </CardDescription>
+                    <ul className="space-y-1.5 text-sm text-muted-foreground">
+                      <li>Professional profile</li>
+                      <li>Accept consultations</li>
+                      <li>Lawyer dashboard</li>
+                      <li>Chat with clients</li>
+                    </ul>
                     {userRole === 'lawyer' ? (
-                      <Badge className="w-full justify-center" variant="default">
-                        Current Role
-                      </Badge>
+                      <p className="text-sm font-medium text-primary">Your current role</p>
                     ) : (
                       <Button
                         className="w-full"
@@ -240,7 +202,7 @@ export default function SettingsPage() {
                       >
                         {isUpdating ? (
                           <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            <Loader2 className="h-4 w-4 animate-spin" />
                             Updating...
                           </>
                         ) : (
@@ -266,12 +228,6 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      <Separator className="my-8" />
-
-      {/* Additional Settings (Future) */}
-      <div className="text-center text-sm text-muted-foreground">
-        More settings coming soon...
-      </div>
     </div>
   );
 }

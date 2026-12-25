@@ -169,7 +169,7 @@ export function ConsultationRequestForm({
                       !preferredDate && "text-muted-foreground"
                     )}
                   >
-                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    <CalendarIcon className="h-4 w-4" />
                     {preferredDate ? (
                       format(preferredDate, "PPP")
                     ) : (
@@ -208,7 +208,7 @@ export function ConsultationRequestForm({
               Cancel
             </Button>
             <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
               Send Request
             </Button>
           </DialogFooter>

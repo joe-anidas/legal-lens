@@ -322,7 +322,7 @@ export default function LawyerDashboardPage() {
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <>
-                      <CheckCircle className="mr-2 h-4 w-4" />
+                      <CheckCircle className="h-4 w-4" />
                       Accept
                     </>
                   )}
@@ -333,7 +333,7 @@ export default function LawyerDashboardPage() {
                   disabled={isActioning}
                   size="sm"
                 >
-                  <XCircle className="mr-2 h-4 w-4" />
+                  <XCircle className="h-4 w-4" />
                   Reject
                 </Button>
               </>
@@ -345,7 +345,7 @@ export default function LawyerDashboardPage() {
                   onClick={() => handleOpenChat(request)}
                   size="sm"
                 >
-                  <MessageSquare className="mr-2 h-4 w-4" />
+                  <MessageSquare className="h-4 w-4" />
                   Open Chat
                 </Button>
                 <Button
@@ -371,7 +371,7 @@ export default function LawyerDashboardPage() {
   // Show loading while checking auth
   if (loading) {
     return (
-      <div className="container mx-auto py-8 space-y-6">
+      <div className="page space-y-6">
         <div className="flex items-center justify-center py-20">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -382,7 +382,7 @@ export default function LawyerDashboardPage() {
   // Show access denied message
   if (!user || (userRole !== 'lawyer' && userRole !== 'admin')) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription className="ml-2">
@@ -397,7 +397,7 @@ export default function LawyerDashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto py-8 space-y-6">
+      <div className="page space-y-6">
         <Skeleton className="h-10 w-64" />
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
@@ -423,15 +423,15 @@ export default function LawyerDashboardPage() {
   );
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="page">
       <div className="mb-8 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
             {/* Profile Avatar with Popover */}
             <Popover>
               <PopoverTrigger asChild>
                 <button className="focus:outline-none focus:ring-2 focus:ring-primary rounded-full">
-                  <Avatar className="h-16 w-16 border-2 border-primary cursor-pointer hover:opacity-80 transition-opacity">
+                  <Avatar className="h-16 w-16 border cursor-pointer hover:opacity-80 transition-opacity">
                     <AvatarImage 
                       src={lawyerProfile?.profilePhoto || user?.photoURL || ''} 
                       alt={lawyerProfile?.name || user?.displayName || 'Lawyer'} 
@@ -450,7 +450,7 @@ export default function LawyerDashboardPage() {
                   </div>
                   
                   {verificationStatus === 'approved' && (
-                    <div className="flex items-center gap-2 text-green-600">
+                    <div className="flex items-center gap-2 text-success">
                       <ShieldCheck className="h-5 w-5" />
                       <span className="font-medium">Verified Lawyer</span>
                     </div>
@@ -463,18 +463,18 @@ export default function LawyerDashboardPage() {
                 <div className="p-2">
                   <Button
                     variant="ghost"
-                    className="w-full justify-start hover:bg-accent"
+                    className="w-full justify-start "
                     onClick={() => router.push('/dashboard/lawyer/profile')}
                   >
-                    <User className="h-4 w-4 mr-2" />
+                    <User className="h-4 w-4" />
                     Profile
                   </Button>
                   <Button
                     variant="ghost"
-                    className="w-full justify-start hover:bg-accent"
+                    className="w-full justify-start "
                     onClick={() => router.push('/settings')}
                   >
-                    <Settings className="h-4 w-4 mr-2" />
+                    <Settings className="h-4 w-4" />
                     Settings
                   </Button>
                 </div>
@@ -483,15 +483,15 @@ export default function LawyerDashboardPage() {
             
             <div>
               <div className="flex items-center gap-3">
-                <h1 className="text-4xl font-bold">Lawyer Dashboard</h1>
+                <h1 className="page-title">Lawyer Dashboard</h1>
                 {verificationStatus === 'approved' && (
-                  <Badge className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-1">
+                  <Badge variant="success" className="gap-1">
                     <ShieldCheck className="h-4 w-4" />
                     Verified
                   </Badge>
                 )}
               </div>
-              <p className="text-muted-foreground text-lg mt-1">
+              <p className="text-muted-foreground">
                 Manage your consultation requests and client communications
               </p>
             </div>
@@ -500,7 +500,7 @@ export default function LawyerDashboardPage() {
           {/* Upload Document Button */}
           <Button 
             variant="outline"
-            onClick={() => router.push('/clarity')}
+            onClick={() => router.push('/legal-lens')}
             className="flex items-center gap-2"
           >
             <Upload className="h-4 w-4" />
@@ -511,16 +511,16 @@ export default function LawyerDashboardPage() {
 
       {/* Verification Status Card */}
       {!loadingVerification && verificationStatus !== 'approved' && (
-        <Card className={`mb-6 ${verificationStatus === 'pending' ? 'border-yellow-500' : verificationStatus === 'rejected' ? 'border-red-500' : 'border-blue-500'}`}>
+        <Card className={`mb-6 ${verificationStatus === 'pending' ? 'border-warning/40' : verificationStatus === 'rejected' ? 'border-destructive/40' : 'border-primary/40'}`}>
           <CardHeader>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
                 {verificationStatus === 'pending' ? (
-                  <Clock className="h-6 w-6 text-yellow-600" />
+                  <Clock className="h-6 w-6 text-warning" />
                 ) : verificationStatus === 'rejected' ? (
-                  <XCircle className="h-6 w-6 text-red-600" />
+                  <XCircle className="h-6 w-6 text-destructive" />
                 ) : (
-                  <Upload className="h-6 w-6 text-blue-600" />
+                  <Upload className="h-6 w-6 text-primary" />
                 )}
                 <div>
                   <CardTitle>
@@ -539,7 +539,7 @@ export default function LawyerDashboardPage() {
                 onClick={() => router.push('/lawyer-verification')}
                 variant="default"
               >
-                <Upload className="mr-2 h-4 w-4" />
+                <Upload className="h-4 w-4" />
                 Upload Documents
               </Button>
             </div>

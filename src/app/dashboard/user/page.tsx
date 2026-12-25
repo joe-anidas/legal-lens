@@ -230,7 +230,7 @@ export default function UserDashboardPage() {
               onClick={() => handleOpenChat(request)}
               className="w-full"
             >
-              <MessageSquare className="mr-2 h-4 w-4" />
+              <MessageSquare className="h-4 w-4" />
               Open Chat
             </Button>
           )}
@@ -258,7 +258,7 @@ export default function UserDashboardPage() {
   // Show loading while checking auth
   if (loading) {
     return (
-      <div className="container mx-auto py-8 space-y-6">
+      <div className="page space-y-6">
         <div className="flex items-center justify-center py-20">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -268,7 +268,7 @@ export default function UserDashboardPage() {
 
   if (!user) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <Card>
           <CardContent className="py-8 text-center">
             <p className="text-muted-foreground">Please sign in to view your dashboard</p>
@@ -280,7 +280,7 @@ export default function UserDashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto py-8 space-y-6">
+      <div className="page space-y-6">
         <Skeleton className="h-10 w-64" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[1, 2, 3, 4].map((i) => (
@@ -305,10 +305,10 @@ export default function UserDashboardPage() {
   );
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="page">
       <div className="mb-8 space-y-2">
-        <h1 className="text-4xl font-bold">My Consultations</h1>
-        <p className="text-muted-foreground text-lg">
+        <h1 className="page-title">My Consultations</h1>
+        <p className="text-muted-foreground">
           View and manage your legal consultation requests
         </p>
       </div>

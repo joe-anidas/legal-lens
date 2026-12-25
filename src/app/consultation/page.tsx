@@ -115,7 +115,7 @@ export default function ConsultationPage() {
 
   if (loading || !user) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <div className="flex items-center justify-center py-20">
           <div className="text-muted-foreground">Loading...</div>
         </div>
@@ -124,10 +124,10 @@ export default function ConsultationPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="page">
       <div className="mb-8">
-        <h1 className="text-4xl font-bold mb-2">Legal Consultation</h1>
-        <p className="text-muted-foreground text-lg">
+        <h1 className="page-title">Legal Consultation</h1>
+        <p className="text-muted-foreground">
           Find lawyers and manage your consultation requests
         </p>
       </div>
@@ -246,7 +246,7 @@ export default function ConsultationPage() {
                     {(request.status === "accepted" || request.status === "in-progress") && (
                       <div className="pt-2">
                         <Button onClick={() => handleOpenChat(request)} size="sm" className="w-full sm:w-auto">
-                          <MessageSquare className="mr-2 h-4 w-4" />
+                          <MessageSquare className="h-4 w-4" />
                           Open Chat
                         </Button>
                       </div>

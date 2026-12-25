@@ -169,7 +169,7 @@ export default function LawyerVerificationPage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="page">
         <div className="flex items-center justify-center py-20">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
@@ -184,11 +184,11 @@ export default function LawyerVerificationPage() {
   // Show status if already submitted
   if (verificationStatus === 'pending') {
     return (
-      <div className="container mx-auto py-8 max-w-2xl">
+      <div className="page max-w-2xl">
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Clock className="h-6 w-6 text-yellow-600" />
+              <Clock className="h-6 w-6 text-warning" />
               <CardTitle>Verification Pending</CardTitle>
             </div>
           </CardHeader>
@@ -210,11 +210,11 @@ export default function LawyerVerificationPage() {
 
   if (verificationStatus === 'approved') {
     return (
-      <div className="container mx-auto py-8 max-w-2xl">
+      <div className="page max-w-2xl">
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <CheckCircle className="h-6 w-6 text-green-600" />
+              <CheckCircle className="h-6 w-6 text-success" />
               <CardTitle>Verification Approved</CardTitle>
             </div>
           </CardHeader>
@@ -236,11 +236,11 @@ export default function LawyerVerificationPage() {
 
   if (verificationStatus === 'rejected') {
     return (
-      <div className="container mx-auto py-8 max-w-2xl">
+      <div className="page max-w-2xl">
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <XCircle className="h-6 w-6 text-red-600" />
+              <XCircle className="h-6 w-6 text-destructive" />
               <CardTitle>Verification Rejected</CardTitle>
             </div>
           </CardHeader>
@@ -261,7 +261,7 @@ export default function LawyerVerificationPage() {
 
   // Show verification form
   return (
-    <div className="container mx-auto py-8 max-w-2xl">
+    <div className="page max-w-2xl">
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
@@ -394,14 +394,14 @@ export default function LawyerVerificationPage() {
               )}
               <p className="text-xs text-muted-foreground">
                 Upload your bar license, registration certificate, or other legal credentials. 
-                <strong className="text-blue-600"> Optional for testing - can submit without documents</strong>
+                <strong className="text-primary"> Optional for testing - can submit without documents</strong>
               </p>
             </div>
 
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Submitting...
                 </>
               ) : (

@@ -1,11 +1,11 @@
 "use client";
 
 import { LawyerProfile } from "@/types/lawyer";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Star, MapPin, Briefcase, MessageSquare, Globe, DollarSign } from "lucide-react";
+import { BadgeCheck, Star } from "lucide-react";
 
 interface LawyerCardProps {
   lawyer: LawyerProfile;
@@ -20,88 +20,68 @@ export function LawyerCard({ lawyer, onRequestConsultation }: LawyerCardProps) {
     .toUpperCase()
     .slice(0, 2);
 
+  const details = [
+    { label: "Experience", value: `${lawyer.yearsOfExperience} years` },
+    { label: "Languages", value: lawyer.languages.join(", ") },
+    { label: "Bar association", value: lawyer.barAssociation },
+    { label: "License", value: lawyer.licenseNumber },
+  ];
+
   return (
-    <Card className="hover:shadow-lg transition-shadow">
-      <CardHeader>
-        <div className="flex items-start gap-4">
-          <Avatar className="h-16 w-16">
-            <AvatarImage src={lawyer.profilePhoto} alt={lawyer.name} />
-            <AvatarFallback>{initials}</AvatarFallback>
-          </Avatar>
-          <div className="flex-1">
-            <div className="flex items-center gap-2">
-              <CardTitle className="text-xl">{lawyer.name}</CardTitle>
-              {lawyer.verified && (
-                <Badge variant="default" className="text-xs">
-                  Verified
-                </Badge>
-              )}
-            </div>
-            <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
-              <div className="flex items-center gap-1">
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <span className="font-medium">{lawyer.rating.toFixed(1)}</span>
-                <span>({lawyer.reviewCount} reviews)</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <MapPin className="h-4 w-4" />
-                <span>{lawyer.location}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div>
-          <p className="text-sm text-muted-foreground line-clamp-3">
-            {lawyer.bio}
+    <Card className="flex flex-col p-6">
+      <div className="flex items-start gap-4">
+        <Avatar className="h-14 w-14">
+          <AvatarImage src={lawyer.profilePhoto} alt="" />
+          <AvatarFallback className="bg-secondary font-semibold text-secondary-foreground">{initials}</AvatarFallback>
+        </Avatar>
+        <div className="min-w-0">
+          <h3 className="flex items-center gap-1.5 text-lg font-semibold leading-snug">
+            {lawyer.name}
+            {lawyer.verified && (
+              <BadgeCheck role="img" aria-label="Verified" className="h-5 w-5 shrink-0 text-primary" />
+            )}
+          </h3>
+          <p className="text-muted-foreground">{lawyer.location}</p>
+          <p className="mt-0.5 flex items-center gap-1.5 text-sm">
+            <Star aria-hidden="true" className="h-4 w-4 fill-chart-3 text-chart-3" />
+            <span className="font-semibold">{lawyer.rating.toFixed(1)}</span>
+            <span className="text-muted-foreground">from {lawyer.reviewCount} reviews</span>
           </p>
         </div>
+      </div>
 
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-sm">
-            <Briefcase className="h-4 w-4 text-muted-foreground" />
-            <span className="font-medium">{lawyer.yearsOfExperience} years experience</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
-            <span>
-              {lawyer.currency}{lawyer.hourlyRate}/hour
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <Globe className="h-4 w-4 text-muted-foreground" />
-            <span>{lawyer.languages.join(", ")}</span>
-          </div>
-        </div>
+      <p className="mt-5 line-clamp-3 text-muted-foreground">{lawyer.bio}</p>
 
-        <div className="flex flex-wrap gap-2">
-          {lawyer.specializations.slice(0, 3).map((spec) => (
-            <Badge key={spec} variant="secondary" className="text-xs">
-              {spec}
-            </Badge>
-          ))}
-          {lawyer.specializations.length > 3 && (
-            <Badge variant="outline" className="text-xs">
-              +{lawyer.specializations.length - 3} more
-            </Badge>
-          )}
-        </div>
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {lawyer.specializations.slice(0, 3).map((spec) => (
+          <Badge key={spec} variant="secondary">
+            {spec}
+          </Badge>
+        ))}
+        {lawyer.specializations.length > 3 && (
+          <Badge variant="outline">+{lawyer.specializations.length - 3} more</Badge>
+        )}
+      </div>
 
-        <div className="text-xs text-muted-foreground">
-          <p>License: {lawyer.licenseNumber}</p>
-          <p>{lawyer.barAssociation}</p>
-        </div>
-      </CardContent>
-      <CardFooter>
-        <Button
-          onClick={() => onRequestConsultation?.(lawyer)}
-          className="w-full"
-        >
-          <MessageSquare className="mr-2 h-4 w-4" />
-          Request Consultation
-        </Button>
-      </CardFooter>
+      <dl className="mb-6 mt-5 space-y-1.5 text-sm">
+        {details.map(({ label, value }) => (
+          <div key={label} className="flex justify-between gap-4">
+            <dt className="shrink-0 text-muted-foreground">{label}</dt>
+            <dd className="text-right">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-auto flex items-center justify-between gap-4 border-t pt-5">
+        <p>
+          <span className="text-xl font-semibold">
+            {lawyer.currency}
+            {lawyer.hourlyRate}
+          </span>{" "}
+          <span className="text-sm text-muted-foreground">per hour</span>
+        </p>
+        <Button onClick={() => onRequestConsultation?.(lawyer)}>Request consultation</Button>
+      </div>
     </Card>
   );
 }
