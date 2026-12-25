@@ -10,16 +10,28 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: '2rem',
+      padding: {
+        DEFAULT: '1rem',
+        sm: '1.5rem',
+        lg: '2rem',
+      },
       screens: {
-        '2xl': '1400px',
+        '2xl': '1280px',
       },
     },
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
-        code: ['monospace'],
+        // One family across every script the app reads
+        sans: [
+          'var(--font-latin)',
+          'var(--font-devanagari)',
+          'var(--font-tamil)',
+          'var(--font-telugu)',
+          'var(--font-kannada)',
+          'var(--font-malayalam)',
+          'system-ui',
+          'sans-serif',
+        ],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -52,6 +64,16 @@ export default {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
         },
+        success: {
+          DEFAULT: 'hsl(var(--success))',
+          muted: 'hsl(var(--success-muted))',
+        },
+        warning: {
+          DEFAULT: 'hsl(var(--warning))',
+          muted: 'hsl(var(--warning-muted))',
+        },
+        // Highlighter pen: only ever marks text taken from a document
+        marker: 'hsl(var(--marker))',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
