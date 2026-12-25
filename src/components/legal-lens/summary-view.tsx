@@ -545,7 +545,7 @@ const SummaryView = ({
 
   return (
     <div>
-      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="page-title">{agreementType && agreementType !== 'Other' ? agreementType : 'Your document'}</h1>
           <p className="mt-2 text-muted-foreground">Explained in plain language. Check important decisions with a lawyer.</p>

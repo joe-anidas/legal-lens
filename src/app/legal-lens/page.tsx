@@ -163,7 +163,7 @@ export default function LegalLensPage() {
 
   return (
     <div className="page">
-      <div className="mb-8 flex flex-col-reverse items-start gap-5 sm:flex-row sm:items-end sm:justify-between lg:mb-10">
+      <div className="mb-8 flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between lg:mb-10">
         <div>
           <h1 className="page-title">Upload a document</h1>
           <p className="mt-2 text-muted-foreground">Get it back in plain language, with the risks marked.</p>

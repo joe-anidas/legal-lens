@@ -313,7 +313,7 @@ export default function UserDashboardPage() {
         </p>
       </div>
 
-      <div className="flex justify-between items-center mb-6">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-semibold">Active Requests</h2>
         <Button onClick={() => router.push("/lawyers")}>
           Request New Consultation
