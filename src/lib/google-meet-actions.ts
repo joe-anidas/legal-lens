@@ -86,7 +86,7 @@ export async function createGoogleMeet(
     // Create the event without attendees to avoid Domain-Wide Delegation requirement
     const event: any = {
       summary: params.summary,
-      description: params.description || 'Legal consultation session via ClarityDocs',
+      description: params.description || 'Legal consultation session via LegalLens',
       start: {
         dateTime: startDateTime.toISOString(),
         timeZone: 'UTC',

@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  async redirects() {
+    // Keep links from before the rename working
+    return [
+      {
+        source: '/clarity/:path*',
+        destination: '/legal-lens/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

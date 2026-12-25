@@ -200,7 +200,7 @@ export async function updateConsultationStatus(
           request.userEmail,
           request.lawyerId,
           request.lawyerName,
-          request.lawyerEmail || "lawyer@claritydocs.com" // fallback email
+          request.lawyerEmail || "lawyer@example.com" // fallback email
         );
       }
     }

@@ -35,7 +35,7 @@ interface AuthContextType {
   selectRole: (role: 'user' | 'lawyer') => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -176,7 +176,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Lawyers go directly to their dashboard
         router.push('/dashboard/lawyer');
       } else {
-        router.push('/clarity');
+        router.push('/legal-lens');
       }
     } catch (error) {
       console.error('Error selecting role:', error);
@@ -208,7 +208,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           // All lawyers go directly to their dashboard
           router.push('/dashboard/lawyer');
         } else {
-          router.push('/clarity');
+          router.push('/legal-lens');
         }
         
         return result;

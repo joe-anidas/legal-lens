@@ -40,14 +40,17 @@ const TermLookupPopover = ({ term, context, children }: TermLookupPopoverProps) 
   return (
     <Popover open={isOpen} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
-        <span className="bg-primary/10 hover:bg-primary/20 text-primary font-medium rounded-md px-1 cursor-pointer transition-colors">
+        <button
+          type="button"
+          className="font-medium text-foreground underline decoration-primary/50 decoration-dotted decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+        >
           {children}
-        </span>
+        </button>
       </PopoverTrigger>
       <PopoverContent className="w-80" side="top" align="center">
         <div className="grid gap-4">
           <div className="space-y-2">
-            <h4 className="font-medium leading-none text-foreground">{term}</h4>
+            <h4 className="font-semibold leading-snug text-foreground">{term}</h4>
             <div className="text-sm text-muted-foreground">
               {isLoading && (
                 <div className="flex items-center gap-2">

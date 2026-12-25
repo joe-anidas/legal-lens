@@ -4,10 +4,10 @@
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
-import { Menu, Edit, Trash2, FileText } from 'lucide-react';
+import { Edit, History, Trash2, FileText } from 'lucide-react';
 
-import DocumentUpload from '@/components/clarity-docs/document-upload';
-import SummarySkeleton from '@/components/clarity-docs/summary-skeleton';
+import DocumentUpload from '@/components/legal-lens/document-upload';
+import SummarySkeleton from '@/components/legal-lens/summary-skeleton';
 import { useAuth } from '@/components/auth/auth-provider';
 import { getUserDocumentHistory, deleteDocumentFromHistory, type DocumentHistory } from '@/lib/firestore-actions';
 import { Button } from '@/components/ui/button';
@@ -20,7 +20,6 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Separator } from '@/components/ui/separator';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -32,7 +31,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 
-export default function ClarityPage() {
+export default function LegalLensPage() {
   const { toast } = useToast();
   const { user, loading } = useAuth();
   const router = useRouter();
@@ -85,25 +84,25 @@ export default function ClarityPage() {
     }
 
     // Store document data in localStorage for the summary page (persists across reloads)
-    localStorage.setItem('clarityDocumentText', text);
+    localStorage.setItem('legalLensDocumentText', text);
     if (agreementType) {
-      localStorage.setItem('clarityAgreementType', agreementType);
+      localStorage.setItem('legalLensAgreementType', agreementType);
     } else {
-      localStorage.removeItem('clarityAgreementType');
+      localStorage.removeItem('legalLensAgreementType');
     }
     
     // Store the document ID if we're editing an existing document
     if (editingDocument?.id) {
-      localStorage.setItem('clarityEditingDocumentId', editingDocument.id);
+      localStorage.setItem('legalLensEditingDocumentId', editingDocument.id);
     } else {
-      localStorage.removeItem('clarityEditingDocumentId');
+      localStorage.removeItem('legalLensEditingDocumentId');
     }
     
     // Clear any existing summary data to force regeneration
-    localStorage.removeItem('claritySummaryData');
+    localStorage.removeItem('legalLensSummaryData');
 
     // Navigate to summary page
-    router.push('/clarity/summary');
+    router.push('/legal-lens/summary');
   }, [editingDocument, router, toast]);
 
   const handleEditDocument = (document: DocumentHistory) => {
@@ -117,14 +116,14 @@ export default function ClarityPage() {
 
   const handleViewDocument = (document: DocumentHistory) => {
     // Store document data and navigate to summary
-    localStorage.setItem('clarityDocumentText', document.content);
+    localStorage.setItem('legalLensDocumentText', document.content);
     if (document.documentType) {
-      localStorage.setItem('clarityAgreementType', document.documentType);
+      localStorage.setItem('legalLensAgreementType', document.documentType);
     }
     if (document.id) {
-      localStorage.setItem('clarityEditingDocumentId', document.id);
+      localStorage.setItem('legalLensEditingDocumentId', document.id);
     }
-    router.push('/clarity/summary');
+    router.push('/legal-lens/summary');
   };
 
   const handleDeleteClick = (documentId: string) => {
@@ -156,41 +155,44 @@ export default function ClarityPage() {
 
   if (loading || !user) {
     return (
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="page">
         <SummarySkeleton />
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Header with Hamburger Menu */}
-      <div className="flex items-center gap-4 mb-6">
-        {/* Document History Side Panel - Hamburger Menu */}
+    <div className="page">
+      <div className="mb-8 flex flex-col-reverse items-start gap-5 sm:flex-row sm:items-end sm:justify-between lg:mb-10">
+        <div>
+          <h1 className="page-title">Upload a document</h1>
+          <p className="mt-2 text-muted-foreground">Get it back in plain language, with the risks marked.</p>
+        </div>
+
         <Sheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" size="icon">
-              <Menu className="h-5 w-5" />
+            <Button variant="outline">
+              <History />
+              Document history
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-full sm:max-w-md">
+          <SheetContent side="right" className="w-full sm:max-w-md">
             <SheetHeader>
-              <SheetTitle>Document History</SheetTitle>
+              <SheetTitle>Document history</SheetTitle>
               <SheetDescription>
-                Click a document to view, or use the icons to edit or delete
+                Open a document to see its summary, or edit and delete it.
               </SheetDescription>
             </SheetHeader>
             
-            <ScrollArea className="h-[calc(100vh-180px)] mt-6">
+            <ScrollArea className="h-[calc(100dvh-180px)] mt-6">
               {loadingHistory ? (
                 <div className="flex items-center justify-center py-8">
                   <div className="text-muted-foreground">Loading...</div>
                 </div>
               ) : documents.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <FileText className="h-12 w-12 text-muted-foreground mb-3" />
-                  <p className="text-muted-foreground">No documents yet</p>
-                  <p className="text-sm text-muted-foreground">Upload a document to get started</p>
+                  <p className="font-medium">No documents yet</p>
+                  <p className="text-sm text-muted-foreground">Anything you upload will be listed here.</p>
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -212,6 +214,7 @@ export default function ClarityPage() {
                           variant="ghost"
                           size="icon"
                           className="h-8 w-8"
+                          aria-label={`Edit ${doc.documentName}`}
                           onClick={(e) => {
                             e.stopPropagation();
                             handleEditDocument(doc);
@@ -223,6 +226,7 @@ export default function ClarityPage() {
                           variant="ghost"
                           size="icon"
                           className="h-8 w-8 text-destructive hover:text-destructive"
+                          aria-label={`Delete ${doc.documentName}`}
                           onClick={(e) => {
                             e.stopPropagation();
                             doc.id && handleDeleteClick(doc.id);
@@ -239,10 +243,6 @@ export default function ClarityPage() {
           </SheetContent>
         </Sheet>
 
-        <div>
-          <h1 className="text-3xl font-bold">Upload Document</h1>
-          <p className="text-muted-foreground mt-1">Analyze your legal documents with AI</p>
-        </div>
       </div>
 
       {/* Main upload section */}
@@ -256,9 +256,9 @@ export default function ClarityPage() {
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Document</AlertDialogTitle>
+            <AlertDialogTitle>Delete this document?</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this document? This action cannot be undone.
+              It will be removed from your history. This can't be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

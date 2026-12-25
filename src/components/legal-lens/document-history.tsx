@@ -145,14 +145,14 @@ export default function DocumentHistoryComponent({ userId, onDocumentSelect, onD
       onDocumentSelect(document);
     } else {
       // Store in localStorage and navigate
-      localStorage.setItem('clarityDocumentText', document.content);
+      localStorage.setItem('legalLensDocumentText', document.content);
       if (document.documentType) {
-        localStorage.setItem('clarityAgreementType', document.documentType);
+        localStorage.setItem('legalLensAgreementType', document.documentType);
       }
       if (document.summary) {
-        localStorage.setItem('claritySummaryData', JSON.stringify(document.summary));
+        localStorage.setItem('legalLensSummaryData', JSON.stringify(document.summary));
       }
-      window.location.href = '/clarity/summary';
+      window.location.href = '/legal-lens/summary';
     }
   };
 

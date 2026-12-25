@@ -1,4 +1,4 @@
-export default function ClarityLayout({
+export default function LegalLensLayout({
   children,
 }: {
   children: React.ReactNode;

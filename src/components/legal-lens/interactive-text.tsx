@@ -19,6 +19,7 @@ const isTerm = (word: string): boolean => {
   const cleanedWord = word.replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, "").toLowerCase();
   if (cleanedWord.length < 4) return false;
   if (commonWords.has(cleanedWord)) return false;
+  if (!/\p{L}/u.test(cleanedWord)) return false; // amounts and dates
   // A simple heuristic: is the word capitalized (and not at the start of a sentence), or does it look like an acronym?
   // This is imperfect. A more robust solution might involve another LLM call or part-of-speech tagging.
   return word.charAt(0) === word.charAt(0).toUpperCase() || /^[A-Z]+s?$/.test(word);
@@ -32,7 +33,7 @@ const InteractiveText = ({ text, context }: InteractiveTextProps) => {
   const parts = text.split(/(\s+)/);
 
   return (
-    <p className="whitespace-pre-wrap text-sm text-muted-foreground">
+    <p className="max-w-[70ch] whitespace-pre-wrap leading-relaxed text-muted-foreground">
       {parts.map((part, index) => {
         const word = part.trim();
         if (word && isTerm(word)) {
