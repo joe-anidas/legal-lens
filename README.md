@@ -412,10 +412,9 @@ LegalLens implements **automatic sensitive data masking** to protect your privac
   - **Google Meet API**: Video consultation scheduling
   - **Google Calendar API**: Appointment management
 - **State Management**: React Context API + Hooks (AppStateProvider)
-- **Form Handling**: React Hook Form 7.54 + Zod 4 validation
+- **Form Handling**: Zod 4 validation
 - **PDF Processing**: pdfjs-dist 4.5 for client-side PDF rendering
 - **Internationalization**: i18next 27 with react-i18next and browser language detection
-- **Charts & Visualization**: Recharts 2.15 for risk score visualization
 - **UI Components**: Comprehensive shadcn/ui library including:
   - Forms, dialogs, dropdowns, tooltips
   - Cards, badges, buttons, avatars
@@ -582,7 +581,6 @@ legal-lens/
 │   │   │   └── role-selection-dialog.tsx # User role selection on signup
 │   │   ├── legal-lens/             # Document Analysis Components
 │   │   │   ├── document-upload.tsx   # File upload & text input
-│   │   │   ├── document-history.tsx  # Past document history list
 │   │   │   ├── summary-view.tsx      # Main summary display
 │   │   │   ├── interactive-text.tsx  # Clickable text with term highlighting
 │   │   │   ├── term-lookup-popover.tsx # Term definition popover
@@ -594,12 +592,11 @@ legal-lens/
 │   │   │   └── chat-interface.tsx    # Real-time chat component
 │   │   ├── layout/                   # Layout Components
 │   │   │   ├── header.tsx            # Main site header
-│   │   │   ├── app-header.tsx        # Authenticated app header
 │   │   │   ├── footer.tsx            # Site footer
 │   │   │   ├── hero-actions.tsx      # CTA buttons
 │   │   │   ├── get-started-button.tsx
 │   │   │   └── language-switcher.tsx # i18n language selector
-│   │   ├── ui/                       # shadcn/ui Components (40+ components)
+│   │   ├── ui/                       # shadcn/ui Components
 │   │   │   ├── accordion.tsx
 │   │   │   ├── alert-dialog.tsx
 │   │   │   ├── avatar.tsx
@@ -607,12 +604,10 @@ legal-lens/
 │   │   │   ├── button.tsx
 │   │   │   ├── card.tsx
 │   │   │   ├── dialog.tsx
-│   │   │   ├── form.tsx
 │   │   │   ├── input.tsx
 │   │   │   ├── select.tsx
-│   │   │   ├── table.tsx
 │   │   │   ├── tabs.tsx
-│   │   │   └── ... (30+ more)
+│   │   │   └── ...
 │   │   ├── i18n-provider.tsx         # Internationalization provider
 │   │   └── performance-monitor.tsx   # Web Vitals tracking
 │   │
@@ -629,11 +624,7 @@ legal-lens/
 │   │       ├── generate-negotiation-suggestions.ts # Negotiation tips
 │   │       └── process-document-flow.ts         # Main orchestration flow
 │   │
-│   ├── context/
-│   │   └── app-state-provider.tsx    # Global app state management
-│   │
 │   ├── hooks/
-│   │   ├── use-mobile.tsx            # Responsive mobile detection
 │   │   └── use-toast.ts              # Toast notification hook
 │   │
 │   ├── lib/                          # Utility Functions & Actions
@@ -646,7 +637,6 @@ legal-lens/
 │   │   ├── google-meet-actions.ts    # Google Meet integration
 │   │   ├── i18n.ts                   # i18next configuration
 │   │   ├── utils.ts                  # General utility functions
-│   │   ├── placeholder-images.ts     # Image utilities
 │   │   ├── sample-lawyers.ts         # Sample data for testing
 │   │   └── env.d.ts                  # Environment variable types
 │   │
@@ -1332,11 +1322,9 @@ LegalLens is built with amazing open-source technologies and services:
 - **[Lucide Icons](https://lucide.dev/)**: Beautiful, consistent icon set
 
 ### Development Tools
-- **[React Hook Form](https://react-hook-form.com/)**: Performant form handling
 - **[Zod](https://zod.dev/)**: TypeScript-first schema validation
 - **[i18next](https://www.i18next.com/)**: Internationalization framework
 - **[pdfjs-dist](https://mozilla.github.io/pdf.js/)**: Client-side PDF rendering
-- **[Recharts](https://recharts.org/)**: Composable charting library
 - **[date-fns](https://date-fns.org/)**: Modern date utility library
 
 ### Community & Contributors
