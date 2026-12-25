@@ -1,8 +1,9 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
+import { selectLanguage } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { Languages } from "lucide-react";
+import { Check, Languages } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,36 +14,32 @@ import {
 export function LanguageSwitcher() {
   const { i18n } = useTranslation();
 
-  const changeLanguage = (lng: string) => {
-    i18n.changeLanguage(lng);
-  };
-
   const currentLanguage = i18n.language === "hi" ? "हिंदी" : "English";
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
+        <Button variant="ghost" size="sm" aria-label={`Language: ${currentLanguage}`}>
           <Languages className="h-4 w-4" />
           <span className="hidden sm:inline">{currentLanguage}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem
-          onClick={() => changeLanguage("en")}
+          onClick={() => selectLanguage("en")}
           className="cursor-pointer"
         >
           <span className="flex items-center gap-2">
-            {i18n.language === "en" && <span className="text-primary">✓</span>}
+            {i18n.language === "en" && <Check className="h-4 w-4 text-primary" />}
             English
           </span>
         </DropdownMenuItem>
         <DropdownMenuItem
-          onClick={() => changeLanguage("hi")}
+          onClick={() => selectLanguage("hi")}
           className="cursor-pointer"
         >
           <span className="flex items-center gap-2">
-            {i18n.language === "hi" && <span className="text-primary">✓</span>}
+            {i18n.language === "hi" && <Check className="h-4 w-4 text-primary" />}
             हिंदी (Hindi)
           </span>
         </DropdownMenuItem>
