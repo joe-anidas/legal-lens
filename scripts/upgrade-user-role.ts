@@ -134,7 +134,7 @@ async function promptUser(): Promise<{ email: string; role: UserRole }> {
 }
 
 async function main() {
-  console.log('🚀 Clarity-Docs User Role Upgrade Tool\n');
+  console.log('🚀 LegalLens User Role Upgrade Tool\n');
   
   let email: string;
   let role: UserRole;

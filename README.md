@@ -1,19 +1,18 @@
-# 📄 ClarityDocs: AI-Powered Document Simplification & Legal Consultation Platform
+# 📄 LegalLens: AI-Powered Document Simplification & Legal Consultation Platform
 
 [![Next.js](https://img.shields.io/badge/Next.js-15.3-black?style=flat&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Firebase](https://img.shields.io/badge/Firebase-11.9-orange?style=flat&logo=firebase)](https://firebase.google.com/)
-[![Google AI](https://img.shields.io/badge/Google%20AI-Gemini%202.5%20Flash-blue?style=flat&logo=google)](https://ai.google.dev/)
+[![Google AI](https://img.shields.io/badge/Google%20AI-Gemini%203.8%20Flash-blue?style=flat&logo=google)](https://ai.google.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38B2AC?style=flat&logo=tailwind-css)](https://tailwindcss.com/)
-[![Genkit](https://img.shields.io/badge/Genkit-1.14-4285F4?style=flat&logo=google)](https://firebase.google.com/docs/genkit)
 
 > **Transform complex documents into crystal-clear insights with AI-powered analysis, and connect with verified lawyers for professional consultation**
 
-ClarityDocs is an intelligent document analysis and legal consultation platform that uses advanced AI (Google Gemini 2.5 Flash) to break down complex legal documents, contracts, and agreements into simple, actionable insights. Get risk assessments, interactive timelines, negotiation suggestions, plain-language explanations, and connect with verified lawyers for video consultations—all in one platform.
+LegalLens is an intelligent document analysis and legal consultation platform that uses advanced AI (Google Gemini 3.8 Flash) to break down complex legal documents, contracts, and agreements into simple, actionable insights. Get risk assessments, interactive timelines, negotiation suggestions, plain-language explanations, and connect with verified lawyers for video consultations—all in one platform.
 
 ## ✨ Key Features
 
-### 🤖 **AI-Powered Document Analysis** (Gemini 2.5 Flash)
+### 🤖 **AI-Powered Document Analysis** (Gemini 3.8 Flash)
 - **Smart Summarization**: Generates structured summaries with key points, Do's, and Don'ts
 - **Risk Assessment**: Calculate risk scores (0-100) with detailed positive/negative breakdowns
 - **Tone Analysis**: Identifies friendly, neutral, or strict language patterns in clauses
@@ -68,7 +67,7 @@ ClarityDocs is an intelligent document analysis and legal consultation platform 
 
 ## ⚡ Performance Optimizations
 
-ClarityDocs is built with performance in mind, featuring:
+LegalLens is built with performance in mind, featuring:
 
 ### 🚀 **Frontend Optimizations**
 - **React.memo**: Memoized components to prevent unnecessary re-renders
@@ -110,7 +109,7 @@ ClarityDocs is built with performance in mind, featuring:
 
 ## 🛡️ Privacy & Data Protection
 
-ClarityDocs implements **automatic sensitive data masking** to protect your privacy:
+LegalLens implements **automatic sensitive data masking** to protect your privacy:
 
 ### How It Works
 1. **Upload/Paste Document** → Document text is extracted
@@ -188,8 +187,8 @@ ClarityDocs implements **automatic sensitive data masking** to protect your priv
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/joe-anidas/ClarityDocs.git
-   cd ClarityDocs
+   git clone https://github.com/joe-anidas/legal-lens.git
+   cd legal-lens
    ```
 
 2. **Install dependencies**
@@ -239,25 +238,16 @@ ClarityDocs implements **automatic sensitive data masking** to protect your priv
    GOOGLE_CALENDAR_API_KEY=your_google_calendar_api_key
    ```
 
-4. **Start Development Servers**
+4. **Start the Development Server**
    
-   **Terminal 1: Next.js Frontend**
    ```bash
    npm run dev
    ```
    The app will run on `http://localhost:9002` with Turbopack for fast hot reloading.
-   
-   **Terminal 2: Genkit AI Server** (Required for AI features)
-   ```bash
-   npm run genkit:dev
-   ```
-   The Genkit UI will be available at `http://localhost:4000` for testing AI flows.
+   AI features run inside the Next.js server, so no second process is needed.
 
 5. **Access the Application**
    - Frontend: `http://localhost:9002`
-   - Genkit UI: `http://localhost:4000` (for testing AI flows)
-   
-   **Note**: The Genkit server must be running for document analysis features to work. The frontend will make API calls to the Genkit server for AI processing.
 
 ## 🔧 Environment Variables Setup
 
@@ -304,15 +294,15 @@ ClarityDocs implements **automatic sensitive data masking** to protect your priv
 
 3. **Create Service Account**
    ```bash
-   gcloud iam service-accounts create clarity-docs \
-     --display-name="ClarityDocs Service Account"
+   gcloud iam service-accounts create legal-lens \
+     --display-name="LegalLens Service Account"
    
    gcloud projects add-iam-policy-binding your-project-id \
-     --member="serviceAccount:clarity-docs@your-project-id.iam.gserviceaccount.com" \
+     --member="serviceAccount:legal-lens@your-project-id.iam.gserviceaccount.com" \
      --role="roles/aiplatform.user"
    
    gcloud projects add-iam-policy-binding your-project-id \
-     --member="serviceAccount:clarity-docs@your-project-id.iam.gserviceaccount.com" \
+     --member="serviceAccount:legal-lens@your-project-id.iam.gserviceaccount.com" \
      --role="roles/documentai.apiUser"
    ```
 
@@ -407,8 +397,8 @@ ClarityDocs implements **automatic sensitive data masking** to protect your priv
 - **Frontend**: Next.js 15.3.3 (App Router with Turbopack), React 18.3.1, TypeScript 5
 - **Styling**: Tailwind CSS 3.4, shadcn/ui components (Radix UI primitives)
 - **AI/ML**: 
-  - **Google Gemini 2.5 Flash API** (Primary AI model for analysis)
-  - **Genkit 1.14** (AI orchestration and flow management)
+  - **Google Gemini 3.8 Flash API** (Primary AI model for analysis)
+  - **Google Gen AI SDK** (Gemini on Vertex AI)
   - **Google Document AI** (OCR for PDF and image text extraction)
 - **Backend Services**: 
   - **Firebase Authentication**: User management with Email/Password & Google OAuth
@@ -422,9 +412,9 @@ ClarityDocs implements **automatic sensitive data masking** to protect your priv
   - **Google Meet API**: Video consultation scheduling
   - **Google Calendar API**: Appointment management
 - **State Management**: React Context API + Hooks (AppStateProvider)
-- **Form Handling**: React Hook Form 7.54 + Zod 3.24 validation
+- **Form Handling**: React Hook Form 7.54 + Zod 4 validation
 - **PDF Processing**: pdfjs-dist 4.5 for client-side PDF rendering
-- **Internationalization**: i18next 25.6 with react-i18next and browser language detection
+- **Internationalization**: i18next 27 with react-i18next and browser language detection
 - **Charts & Visualization**: Recharts 2.15 for risk score visualization
 - **UI Components**: Comprehensive shadcn/ui library including:
   - Forms, dialogs, dropdowns, tooltips
@@ -442,7 +432,7 @@ ClarityDocs implements **automatic sensitive data masking** to protect your priv
                                    │                               │
                                    ▼                               ▼
                           ┌──────────────────┐         ┌─────────────────────────┐
-                          │  Firebase Stack  │         │  Genkit AI Flows        │
+                          │  Firebase Stack  │         │  Gemini AI Flows        │
                           │  ─────────────── │         │  (Port 4000)            │
                           │  • Auth          │         └─────────────────────────┘
                           │  • Firestore     │                    │
@@ -523,7 +513,7 @@ User → Browse Lawyers (Filter by specialization, location, rate, rating)
 └─────────┬───────────┘
           ↓
 ┌─────────────────────┐
-│  Genkit AI Flows    │ (src/ai/flows/)
+│  Gemini AI Flows    │ (src/ai/flows/)
 │  1. mask-sensitive  │ 🛡️ Privacy first
 │  2. summary         │
 │  3. risk-score      │
@@ -532,7 +522,7 @@ User → Browse Lawyers (Filter by specialization, location, rate, rating)
 └─────────┬───────────┘
           ↓
 ┌─────────────────────┐
-│  Gemini 2.5 Flash   │ (AI Processing)
+│  Gemini 3.8 Flash   │ (AI Processing)
 │  API Calls          │
 └─────────┬───────────┘
           ↓
@@ -552,13 +542,13 @@ User → Browse Lawyers (Filter by specialization, location, rate, rating)
 ## 📁 Project Structure
 
 ```
-clarity-docs/
+legal-lens/
 ├── src/
 │   ├── app/                          # Next.js App Router (Pages & Layouts)
 │   │   ├── page.tsx                  # Landing page with features showcase
 │   │   ├── layout.tsx                # Root layout with providers
 │   │   ├── globals.css               # Global styles and Tailwind directives
-│   │   ├── clarity/                  # 📄 Document Analysis Feature
+│   │   ├── legal-lens/               # 📄 Document Analysis Feature
 │   │   │   ├── layout.tsx
 │   │   │   ├── page.tsx              # Document upload interface
 │   │   │   └── summary/
@@ -590,7 +580,7 @@ clarity-docs/
 │   │   ├── auth/                     # Authentication Components
 │   │   │   ├── auth-provider.tsx    # Firebase Auth context provider
 │   │   │   └── role-selection-dialog.tsx # User role selection on signup
-│   │   ├── clarity-docs/             # Document Analysis Components
+│   │   ├── legal-lens/             # Document Analysis Components
 │   │   │   ├── document-upload.tsx   # File upload & text input
 │   │   │   ├── document-history.tsx  # Past document history list
 │   │   │   ├── summary-view.tsx      # Main summary display
@@ -626,9 +616,8 @@ clarity-docs/
 │   │   ├── i18n-provider.tsx         # Internationalization provider
 │   │   └── performance-monitor.tsx   # Web Vitals tracking
 │   │
-│   ├── ai/                           # AI Orchestration Layer (Genkit)
-│   │   ├── genkit.ts                 # Genkit configuration (Gemini 2.5 Flash)
-│   │   ├── dev.ts                    # Genkit dev server (port 4000)
+│   ├── ai/                           # AI Layer (Google Gen AI SDK)
+│   │   ├── gemini.ts                 # Gemini client (Vertex AI)
 │   │   └── flows/                    # AI Flow Definitions
 │   │       ├── mask-sensitive-data.ts           # 🛡️ Privacy protection
 │   │       ├── generate-plain-language-summary.ts # Document summarization
@@ -704,7 +693,7 @@ clarity-docs/
 ### Key Directories Explained:
 
 - **`app/`**: Next.js 15 App Router with file-based routing and React Server Components
-- **`ai/`**: Genkit AI flows powered by Google Gemini 2.5 Flash for document analysis
+- **`ai/`**: AI flows powered by Google Gemini 3.8 Flash for document analysis
 - **`components/`**: Reusable React components organized by feature
 - **`lib/`**: Business logic, Firebase operations, and utility functions
 - **`scripts/`**: Admin CLI tools for user management and system maintenance
@@ -719,10 +708,6 @@ clarity-docs/
 # Development (Port 9002 with Turbopack for ultra-fast builds)
 npm run dev
 
-# Genkit AI Development Server (Required for AI features)
-npm run genkit:dev         # Start Genkit UI on port 4000
-npm run genkit:watch       # Auto-restart on changes
-
 # Production Build & Deployment
 npm run build              # Next.js production build
 npm start                  # Start production server
@@ -736,8 +721,6 @@ npx tsx scripts/upgrade-user-role.ts <email> <role>
 npx tsx scripts/test-google-credentials.ts
 npx tsx scripts/fix-lawyer-verification-status.ts
 ```
-
-**Important**: The Genkit server (`npm run genkit:dev`) must be running concurrently with the Next.js dev server for AI document analysis features to work. Run them in separate terminal windows.
 
 ### Admin Scripts
 
@@ -756,7 +739,7 @@ npx tsx scripts/upgrade-user-role.ts user@example.com lawyer
 
 ### AI Flow Development
 
-ClarityDocs uses **Genkit 1.14** with **Google Gemini 2.5 Flash** for AI orchestration. Each analysis feature corresponds to a specific flow in `src/ai/flows/`:
+LegalLens uses **Google Gemini 3.8 Flash** through the Google Gen AI SDK. Each analysis feature corresponds to a specific flow in `src/ai/flows/`:
 
 #### Core AI Flows:
 
@@ -807,25 +790,11 @@ ClarityDocs uses **Genkit 1.14** with **Google Gemini 2.5 Flash** for AI orchest
    - Coordinates all AI flows in sequence
    - Error handling and retry logic
 
-#### Genkit Configuration:
+#### Gemini Client:
 
-```typescript
-// src/ai/genkit.ts
-import {genkit} from 'genkit';
-import {googleAI} from '@genkit-ai/googleai';
-
-export const ai = genkit({
-  plugins: [googleAI()],
-  model: 'googleai/gemini-2.5-flash',
-});
-```
-
-#### Testing Flows:
-
-- Access Genkit UI at `http://localhost:4000` when running `npm run genkit:dev`
-- Test individual flows with sample inputs
-- View flow execution traces and debugging info
-- Monitor API usage and performance
+`src/ai/gemini.ts` exports `generateStructured(schema, prompt)`. It calls Gemini on Vertex AI
+using the service account in `.env` and validates the JSON reply against a Zod schema.
+The model name and location are set in that file.
 
 ### Adding New Features
 
@@ -837,38 +806,28 @@ touch src/ai/flows/your-new-feature.ts
 
 Example flow structure:
 ```typescript
-import { ai } from '../genkit';
-import { z } from 'genkit';
+'use server';
 
-export const yourNewFeatureFlow = ai.defineFlow(
-  {
-    name: 'yourNewFeature',
-    inputSchema: z.string(),
-    outputSchema: z.object({
-      result: z.string(),
-    }),
-  },
-  async (input) => {
-    const { text } = await ai.generate({
-      model: 'googleai/gemini-2.5-flash',
-      prompt: `Your prompt here: ${input}`,
-    });
-    return { result: text };
-  }
-);
+import { generateStructured } from '@/ai/gemini';
+import { z } from 'zod';
+
+const OutputSchema = z.object({ result: z.string() });
+
+export async function yourNewFeature(documentText: string) {
+  return generateStructured(OutputSchema, `Your prompt here: ${documentText}`);
+}
 ```
 
 #### 2. Create Server Action
 Add action in `src/lib/actions.ts`:
 ```typescript
-export async function yourNewFeature(documentText: string) {
-  const result = await runFlow(yourNewFeatureFlow, documentText);
-  return result;
+export async function yourNewFeatureAction(documentText: string) {
+  return yourNewFeature(documentText);
 }
 ```
 
 #### 3. Create UI Component
-Add component in `src/components/clarity-docs/`:
+Add component in `src/components/legal-lens/`:
 ```typescript
 export function YourNewFeature({ data }) {
   return <div>{/* Your UI here */}</div>;
@@ -876,7 +835,7 @@ export function YourNewFeature({ data }) {
 ```
 
 #### 4. Integrate in Summary View
-Update `src/components/clarity-docs/summary-view.tsx`:
+Update `src/components/legal-lens/summary-view.tsx`:
 ```typescript
 import { YourNewFeature } from './your-new-feature';
 
@@ -888,7 +847,7 @@ import { YourNewFeature } from './your-new-feature';
 
 ### Privacy & Data Protection 🛡️
 
-ClarityDocs implements **comprehensive privacy protection** through automatic sensitive data masking:
+LegalLens implements **comprehensive privacy protection** through automatic sensitive data masking:
 
 #### How Data Masking Works:
 1. **Upload/Input** → User uploads document or pastes text
@@ -918,7 +877,7 @@ ClarityDocs implements **comprehensive privacy protection** through automatic se
 
 ### Firebase Security Rules
 
-ClarityDocs implements **role-based access control** with comprehensive Firestore security rules (`firestore.rules`):
+LegalLens implements **role-based access control** with comprehensive Firestore security rules (`firestore.rules`):
 
 #### User Roles:
 - **User** (default): Can upload documents, view own data, request consultations
@@ -994,7 +953,7 @@ firebase deploy --only firestore:rules
 
 ### Firebase App Hosting (Recommended)
 
-ClarityDocs is configured for Firebase App Hosting with `apphosting.yaml`. This provides serverless backend hosting optimized for Next.js applications.
+LegalLens is configured for Firebase App Hosting with `apphosting.yaml`. This provides serverless backend hosting optimized for Next.js applications.
 
 1. **Install Firebase CLI**
    ```bash
@@ -1060,7 +1019,6 @@ The application includes a **PerformanceMonitor** component (`src/components/per
 
 ### API & Error Monitoring:
 - 🔥 **Firebase Performance**: Monitor Firestore query performance
-- 🤖 **Genkit Traces**: AI flow execution times and error rates
 - 📊 **Google Cloud Monitoring**: API usage, quotas, and costs
 - 🚨 **Error Tracking**: Client-side and server-side error rates
 
@@ -1072,14 +1030,14 @@ The application includes a **PerformanceMonitor** component (`src/components/per
 
 ## 🤝 Contributing
 
-We welcome contributions! ClarityDocs is an open-source project that benefits from community input.
+We welcome contributions! LegalLens is an open-source project that benefits from community input.
 
 ### Development Workflow
 
 1. **Fork the repository**
    ```bash
-   git clone https://github.com/joe-anidas/Clarity-Docs.git
-   cd Clarity-Docs
+   git clone https://github.com/joe-anidas/legal-lens.git
+   cd legal-lens
    ```
 
 2. **Create feature branch**
@@ -1147,13 +1105,13 @@ We welcome contributions! ClarityDocs is an open-source project that benefits fr
 #### AI Flow Guidelines:
 - Define clear input/output schemas with Zod
 - Add error handling and retry logic
-- Test flows in Genkit UI before integration
+- Test flows with sample documents before integration
 - Document prompt engineering decisions
 - Consider token limits and costs
 
 ### Reporting Issues
 
-Help us improve ClarityDocs by reporting issues:
+Help us improve LegalLens by reporting issues:
 
 #### 🐛 Bug Reports:
 When reporting bugs, include:
@@ -1202,20 +1160,13 @@ We'd especially welcome contributions in these areas:
 
 ### Common Issues & Solutions
 
-#### 1. Genkit Server Won't Start
-**Problem**: `npm run genkit:dev` fails or port 4000 is busy
+#### 1. AI Features Fail
+**Problem**: Summaries, risk scores or other AI results return an error
 
 **Solution**:
-```bash
-# Check if port 4000 is already in use
-lsof -i :4000
-
-# Kill the process if needed
-kill -9 <PID>
-
-# Restart Genkit server
-npm run genkit:dev
-```
+- Check the terminal running `npm run dev` for the underlying error
+- Verify `GCLOUD_PROJECT`, `GOOGLE_CLOUD_CLIENT_EMAIL` and `GOOGLE_CLOUD_PRIVATE_KEY` in `.env`
+- Ensure the Vertex AI API is enabled and the service account has the `Vertex AI User` role
 
 #### 2. Document AI / OCR Errors
 **Problem**: PDF/image upload fails with API errors
@@ -1227,17 +1178,7 @@ npm run genkit:dev
 - Test credentials: `npx tsx scripts/test-google-credentials.ts`
 - Check Document AI quotas and billing
 
-#### 3. Genkit Server Connection Issues
-**Problem**: Frontend can't connect to AI flows
-
-**Solution**:
-- Ensure Genkit server is running: `npm run genkit:dev` (separate terminal)
-- Check Genkit server logs for errors
-- Verify `GEMINI_API_KEY` is set correctly in `.env`
-- Confirm Genkit is accessible at `http://localhost:4000`
-- Check Genkit UI for flow execution errors
-
-#### 4. PDF Processing Issues
+#### 3. PDF Processing Issues
 **Problem**: PDF upload doesn't extract text properly
 
 **Solution**:
@@ -1247,7 +1188,7 @@ npm run genkit:dev
 - For image-based PDFs, ensure Document AI OCR is working
 - Check if PDF has text layer (OCR may be required)
 
-#### 5. Firebase Authentication Issues
+#### 4. Firebase Authentication Issues
 **Problem**: Can't sign in/up or OAuth fails
 
 **Solution**:
@@ -1262,7 +1203,7 @@ npm run genkit:dev
 - Clear browser cache and cookies
 - Check browser console for specific Firebase auth errors
 
-#### 6. Environment Variable Issues
+#### 5. Environment Variable Issues
 **Problem**: Environment variables not loading or incorrect
 
 **Solution**:
@@ -1278,7 +1219,7 @@ npm run genkit:dev
   ```
 - Use `scripts/test-google-credentials.ts` to verify credentials
 
-#### 7. Role-Based Access Issues
+#### 6. Role-Based Access Issues
 **Problem**: Users can't access features or dashboards
 
 **Solution**:
@@ -1292,7 +1233,7 @@ npm run genkit:dev
 - Users may need to sign out and back in after role changes
 - Clear browser cache if role changes don't reflect
 
-#### 8. Firestore Permission Denied
+#### 7. Firestore Permission Denied
 **Problem**: "Missing or insufficient permissions" error
 
 **Solution**:
@@ -1303,7 +1244,7 @@ npm run genkit:dev
 - Inspect Firestore Rules Playground in Firebase Console
 - Ensure document structure matches security rules expectations
 
-#### 9. Firebase Storage Upload Fails
+#### 8. Firebase Storage Upload Fails
 **Problem**: Document upload fails with storage errors
 
 **Solution**:
@@ -1314,7 +1255,7 @@ npm run genkit:dev
 - Verify CORS configuration in `cors.json`
 - Check Storage quotas and billing
 
-#### 10. Build Errors
+#### 9. Build Errors
 **Problem**: `npm run build` fails with TypeScript errors
 
 **Solution**:
@@ -1333,13 +1274,13 @@ rm -rf .next
 npm run build
 ```
 
-#### 11. Performance Issues
+#### 10. Performance Issues
 **Problem**: App is slow or unresponsive
 
 **Solution**:
 - Check Firestore indexes are deployed: `firebase deploy --only firestore:indexes`
 - Monitor Web Vitals in browser DevTools
-- Check Genkit server response times in Genkit UI
+- Check AI response times in the Next.js server logs
 - Verify caching is working (check Network tab)
 - Reduce image sizes and use Next.js Image optimization
 - Check for unnecessary re-renders with React DevTools
@@ -1349,14 +1290,14 @@ npm run build
 
 If you're still experiencing issues:
 
-1. **Check GitHub Issues**: [Search existing issues](https://github.com/joe-anidas/Clarity-Docs/issues)
+1. **Check GitHub Issues**: [Search existing issues](https://github.com/joe-anidas/legal-lens/issues)
 2. **Create New Issue**: Provide detailed information (see Reporting Issues section)
 3. **Check Logs**: 
    - Browser console logs
-   - Genkit server logs
+   - Next.js server logs
    - Firebase Console logs
    - Next.js terminal output
-4. **Join Discussion**: [GitHub Discussions](https://github.com/joe-anidas/Clarity-Docs/discussions)
+4. **Join Discussion**: [GitHub Discussions](https://github.com/joe-anidas/legal-lens/discussions)
 
 ## 📄 License
 
@@ -1364,11 +1305,11 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 🙏 Acknowledgments
 
-ClarityDocs is built with amazing open-source technologies and services:
+LegalLens is built with amazing open-source technologies and services:
 
 ### AI & Cloud Services
-- **[Google Gemini 2.5 Flash](https://ai.google.dev/)**: Powerful language understanding and generation
-- **[Genkit](https://firebase.google.com/docs/genkit)**: AI orchestration and flow management framework
+- **[Google Gemini 3.8 Flash](https://ai.google.dev/)**: Powerful language understanding and generation
+- **[Google Gen AI SDK](https://github.com/googleapis/js-genai)**: Gemini client for Vertex AI
 - **[Google Document AI](https://cloud.google.com/document-ai)**: Advanced OCR and document processing
 - **[Google Cloud Translation API](https://cloud.google.com/translate)**: Multi-language support
 
@@ -1399,7 +1340,7 @@ ClarityDocs is built with amazing open-source technologies and services:
 - **[date-fns](https://date-fns.org/)**: Modern date utility library
 
 ### Community & Contributors
-- Special thanks to all contributors who have helped improve ClarityDocs
+- Special thanks to all contributors who have helped improve LegalLens
 - Thanks to the open-source community for building and maintaining these incredible tools
 - Thanks to early users for feedback and bug reports
 
@@ -1415,21 +1356,20 @@ ClarityDocs is built with amazing open-source technologies and services:
 
 ### Project Links
 - 🌐 **Live Demo**: [Coming Soon](#)
-- 📖 **Documentation**: [GitHub Wiki](https://github.com/joe-anidas/Clarity-Docs/wiki) (Coming Soon)
-- 🐛 **Report Issues**: [GitHub Issues](https://github.com/joe-anidas/Clarity-Docs/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/joe-anidas/Clarity-Docs/discussions)
-- 📦 **Releases**: [GitHub Releases](https://github.com/joe-anidas/Clarity-Docs/releases)
+- 📖 **Documentation**: [GitHub Wiki](https://github.com/joe-anidas/legal-lens/wiki) (Coming Soon)
+- 🐛 **Report Issues**: [GitHub Issues](https://github.com/joe-anidas/legal-lens/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/joe-anidas/legal-lens/discussions)
+- 📦 **Releases**: [GitHub Releases](https://github.com/joe-anidas/legal-lens/releases)
 
 ### Documentation
 - 📘 [Project Blueprint](docs/blueprint.md): Original design and feature specifications
 - 🔧 [Admin Scripts Guide](scripts/README.md): User role management and utilities
 - 🔐 [Firebase Setup Guide](#setting-up-firebase): Detailed Firebase configuration
-- 🤖 [AI Flows Documentation](#ai-flow-development): Genkit flow development guide
+- 🤖 [AI Flows Documentation](#ai-flow-development): AI flow development guide
 
 ### External Resources
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Firebase Documentation](https://firebase.google.com/docs)
-- [Genkit Documentation](https://firebase.google.com/docs/genkit)
 - [Google Gemini API](https://ai.google.dev/docs)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
 - [shadcn/ui Components](https://ui.shadcn.com/docs)
@@ -1437,19 +1377,19 @@ ClarityDocs is built with amazing open-source technologies and services:
 ### Community
 - 👨‍💻 **Author**: [Joe Anidas](https://github.com/joe-anidas)
 - 📧 **Contact**: [GitHub Profile](https://github.com/joe-anidas)
-- 🌟 **Star this repo**: Help others discover ClarityDocs!
+- 🌟 **Star this repo**: Help others discover LegalLens!
 
 ---
 
 <div align="center">
 
-### 📄 ClarityDocs
+### 📄 LegalLens
 
 **Transforming Complex Documents into Crystal-Clear Insights**
 
-[![GitHub stars](https://img.shields.io/github/stars/joe-anidas/Clarity-Docs?style=social)](https://github.com/joe-anidas/Clarity-Docs/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/joe-anidas/Clarity-Docs?style=social)](https://github.com/joe-anidas/Clarity-Docs/network/members)
-[![GitHub issues](https://img.shields.io/github/issues/joe-anidas/Clarity-Docs)](https://github.com/joe-anidas/Clarity-Docs/issues)
+[![GitHub stars](https://img.shields.io/github/stars/joe-anidas/legal-lens?style=social)](https://github.com/joe-anidas/legal-lens/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/joe-anidas/legal-lens?style=social)](https://github.com/joe-anidas/legal-lens/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/joe-anidas/legal-lens)](https://github.com/joe-anidas/legal-lens/issues)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Made with ❤️ for everyone who's ever been confused by legal jargon

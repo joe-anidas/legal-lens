@@ -1,6 +1,6 @@
-# Clarity-Docs Admin Scripts
+# LegalLens Admin Scripts
 
-This directory contains utility scripts for managing Clarity-Docs.
+This directory contains utility scripts for managing LegalLens.
 
 ## 🔐 User Role Management
 

@@ -1,4 +1,4 @@
-# **App Name**: ClarityDocs
+# **App Name**: LegalLens
 
 ## Core Features:
 
