@@ -518,24 +518,24 @@ export default function LawyerDetailPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="flex gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <Button
-                  className="flex-1"
+                  className="sm:flex-1"
                   size="lg"
                   onClick={() => handleReviewAction('approve')}
                   disabled={isActioning}
                 >
-                  <CheckCircle className="mr-2 h-5 w-5" />
+                  <CheckCircle className="h-5 w-5" />
                   Approve Lawyer
                 </Button>
                 <Button
                   variant="destructive"
-                  className="flex-1"
+                  className="sm:flex-1"
                   size="lg"
                   onClick={() => handleReviewAction('reject')}
                   disabled={isActioning}
                 >
-                  <XCircle className="mr-2 h-5 w-5" />
+                  <XCircle className="h-5 w-5" />
                   Reject Request
                 </Button>
               </div>
