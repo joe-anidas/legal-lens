@@ -1,10 +1,10 @@
 
 'use client';
-import { FileText, LogOut, User, Scale, LayoutDashboard, Settings, Upload, Home } from 'lucide-react';
+import { LogOut, User, Scale, LayoutDashboard, Settings, Home } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import logo from '@/images/logo.png';
-import { usePathname } from 'next/navigation';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/components/auth/auth-provider';
 import { Button } from '../ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
@@ -13,69 +13,60 @@ import { LanguageSwitcher } from './language-switcher';
 
 const Header = () => {
   const { user, userRole, signOut, loading } = useAuth();
-  const pathname = usePathname();
+  const { t } = useTranslation();
 
   const getInitials = (email?: string | null) => {
     if (!email) return 'U';
     return email.charAt(0).toUpperCase();
   };
 
-  const getRoleColor = () => {
-    if (userRole === 'admin') return 'ring-2 ring-green-500';
-    if (userRole === 'lawyer') return 'ring-2 ring-purple-500';
-    return 'ring-2 ring-blue-500';
-  };
-
   return (
-    <header className="border-b bg-card shrink-0">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 shrink-0 border-b bg-background">
+      <div className="container">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-2.5">
               <Image
                 src={logo}
-                alt="ClarityDocs"
-                width={40}
-                height={40}
+                alt="LegalLens"
+                width={36}
+                height={36}
                 className="rounded-lg"
               />
-              <h1 className="text-xl font-bold tracking-tight text-foreground">ClarityDocs</h1>
+              <span className="text-xl font-semibold tracking-tight">LegalLens</span>
             </Link>
           </div>
-          <div className="flex items-center gap-4">
-            <LanguageSwitcher />
+          <div className="flex items-center gap-2">
             {user && (
-              <nav className="hidden md:flex items-center gap-2">
+              <nav className="hidden md:flex items-center gap-1">
                 <Button asChild variant="ghost" size="sm">
                   <Link href="/">
-                    <Home className="mr-2 h-4 w-4" />
-                    Home
+                    {t('common.home')}
                   </Link>
                 </Button>
                 {userRole !== 'admin' && userRole !== 'lawyer' && (
                   <Button asChild variant="ghost" size="sm">
                     <Link href="/consultation">
-                      <Scale className="mr-2 h-4 w-4" />
-                      Consultation
+                      {t('common.consultation')}
                     </Link>
                   </Button>
                 )}
                 {userRole && (
                   <Button asChild variant="ghost" size="sm">
-                    <Link href={userRole === 'lawyer' ? '/dashboard/lawyer' : userRole === 'admin' ? '/dashboard/admin' : '/clarity'}>
-                      <LayoutDashboard className="mr-2 h-4 w-4" />
-                      Dashboard
+                    <Link href={userRole === 'lawyer' ? '/dashboard/lawyer' : userRole === 'admin' ? '/dashboard/admin' : '/legal-lens'}>
+                      {t('common.dashboard')}
                     </Link>
                   </Button>
                 )}
               </nav>
             )}
+            <LanguageSwitcher />
             {!loading &&
               (user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                       <Avatar className={`h-9 w-9 ${getRoleColor()}`}>
+                    <Button variant="ghost" className="h-9 w-9 rounded-full p-0" aria-label="Open account menu">
+                       <Avatar className="h-9 w-9 border">
                         <AvatarImage src={user.photoURL || ''} alt={user.email || ''} />
                         <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
                       </Avatar>
@@ -93,23 +84,23 @@ const Header = () => {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild className="md:hidden">
                       <Link href="/">
-                        <Home className="mr-2 h-4 w-4" />
-                        Home
+                        <Home className="h-4 w-4" />
+                        {t('common.home')}
                       </Link>
                     </DropdownMenuItem>
                     {userRole !== 'admin' && userRole !== 'lawyer' && (
                       <DropdownMenuItem asChild className="md:hidden">
                         <Link href="/consultation">
-                          <Scale className="mr-2 h-4 w-4" />
-                          Consultation
+                          <Scale className="h-4 w-4" />
+                          {t('common.consultation')}
                         </Link>
                       </DropdownMenuItem>
                     )}
                     {userRole && (
                       <DropdownMenuItem asChild className="md:hidden">
-                        <Link href={userRole === 'lawyer' ? '/dashboard/lawyer' : userRole === 'admin' ? '/dashboard/admin' : '/clarity'}>
-                          <LayoutDashboard className="mr-2 h-4 w-4" />
-                          Dashboard
+                        <Link href={userRole === 'lawyer' ? '/dashboard/lawyer' : userRole === 'admin' ? '/dashboard/admin' : '/legal-lens'}>
+                          <LayoutDashboard className="h-4 w-4" />
+                          {t('common.dashboard')}
                         </Link>
                       </DropdownMenuItem>
                     )}
@@ -117,30 +108,30 @@ const Header = () => {
                     {userRole === 'lawyer' && (
                       <DropdownMenuItem asChild>
                         <Link href="/dashboard/lawyer/profile">
-                          <User className="mr-2 h-4 w-4" />
+                          <User className="h-4 w-4" />
                           Profile
                         </Link>
                       </DropdownMenuItem>
                     )}
                     <DropdownMenuItem asChild>
                       <Link href="/settings">
-                        <Settings className="mr-2 h-4 w-4" />
+                        <Settings className="h-4 w-4" />
                         Settings
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={signOut}>
-                      <LogOut className="mr-2 h-4 w-4" />
+                      <LogOut className="h-4 w-4" />
                       <span>Sign Out</span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
                 <div className="flex items-center gap-2">
-                  <Button asChild variant="ghost" size="sm">
-                    <Link href="/sign-in">Sign In</Link>
+                  <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                    <Link href="/sign-in">{t('common.signIn')}</Link>
                   </Button>
                   <Button asChild size="sm">
-                    <Link href="/sign-up">Sign Up</Link>
+                    <Link href="/sign-up">{t('common.createAccount')}</Link>
                   </Button>
                 </div>
               ))}

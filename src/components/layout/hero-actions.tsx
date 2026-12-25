@@ -6,25 +6,27 @@ import { useAuth } from '@/components/auth/auth-provider';
 import GetStartedButton from '@/components/layout/get-started-button';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '../ui/skeleton';
+import { useTranslation } from 'react-i18next';
 
 export default function HeroActions() {
   const { user, loading } = useAuth();
+  const { t } = useTranslation();
 
   if (loading) {
     return (
-      <div className="flex flex-col gap-2 min-[400px]:flex-row">
-        <Skeleton className="h-11 w-[200px] rounded-md" />
-        <Skeleton className="h-11 w-[120px] rounded-md" />
+      <div className="flex flex-wrap gap-3">
+        <Skeleton className="h-12 w-40 rounded-lg" />
+        <Skeleton className="h-12 w-28 rounded-lg" />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-2 min-[400px]:flex-row">
+    <div className="flex flex-wrap gap-3">
       <GetStartedButton />
       {!user && (
-        <Button asChild variant="secondary" size="lg">
-          <Link href="/sign-in">Sign In</Link>
+        <Button asChild variant="outline" size="lg">
+          <Link href="/sign-in">{t('common.signIn')}</Link>
         </Button>
       )}
     </div>

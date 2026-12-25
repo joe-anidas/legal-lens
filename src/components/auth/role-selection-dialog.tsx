@@ -9,8 +9,24 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { UserCircle, Scale, Loader2 } from "lucide-react";
+import { FileText, Scale, Loader2 } from "lucide-react";
+
+const ROLES = [
+  {
+    role: "user",
+    icon: FileText,
+    title: "I have documents to read",
+    items: ["Get documents explained in plain language", "See risks and points to negotiate", "Ask a verified lawyer"],
+    action: "Continue as User",
+  },
+  {
+    role: "lawyer",
+    icon: Scale,
+    title: "I'm a lawyer",
+    items: ["Create a verified profile", "Accept consultation requests", "Chat and meet with clients"],
+    action: "Continue as Lawyer",
+  },
+] as const;
 
 interface RoleSelectionDialogProps {
   open: boolean;
@@ -38,100 +54,33 @@ export function RoleSelectionDialog({ open, onSelectRole }: RoleSelectionDialogP
     <Dialog open={open} onOpenChange={() => {}}>
       <DialogContent className="sm:max-w-2xl [&>button]:hidden">
         <DialogHeader>
-          <DialogTitle className="text-2xl text-center">Welcome to Clarity-Docs! 🎉</DialogTitle>
-          <DialogDescription className="text-center text-base">
-            Please select your account type to get started
-          </DialogDescription>
+          <DialogTitle className="text-2xl">How will you use LegalLens?</DialogTitle>
+          <DialogDescription className="text-base">You can change this later in settings.</DialogDescription>
         </DialogHeader>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          {/* User Option */}
-          <Card
-            className="p-6 cursor-pointer hover:border-primary transition-all hover:shadow-md"
-            onClick={() => !isLoading && handleRoleSelection("user")}
-          >
-            <div className="flex flex-col items-center text-center space-y-4">
-              <div className="p-4 rounded-full bg-blue-100">
-                <UserCircle className="h-12 w-12 text-blue-600" />
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">I'm a User</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Upload and analyze legal documents with AI assistance
-                </p>
-                <ul className="text-xs text-left space-y-2 text-muted-foreground">
-                  <li>✓ Upload & analyze contracts</li>
-                  <li>✓ Get AI-powered summaries</li>
-                  <li>✓ Browse & consult lawyers</li>
-                  <li>✓ Request legal advice</li>
-                </ul>
-              </div>
-              <Button
-                className="w-full"
-                disabled={isLoading}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleRoleSelection("user");
-                }}
-              >
-                {isLoading && selectedRole === "user" ? (
+        <div className="mt-2 grid gap-4 md:grid-cols-2">
+          {ROLES.map(({ role, icon: Icon, title, items, action }) => (
+            <div key={role} className="flex flex-col rounded-2xl border p-6">
+              <Icon aria-hidden="true" className="h-6 w-6 text-primary" />
+              <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+              <ul className="mb-6 mt-3 space-y-2 text-muted-foreground">
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <Button className="mt-auto w-full" disabled={isLoading} onClick={() => handleRoleSelection(role)}>
+                {isLoading && selectedRole === role ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Setting up...
+                    <Loader2 className="animate-spin" />
+                    Setting up
                   </>
                 ) : (
-                  "Continue as User"
+                  action
                 )}
               </Button>
             </div>
-          </Card>
-
-          {/* Lawyer Option */}
-          <Card
-            className="p-6 cursor-pointer hover:border-primary transition-all hover:shadow-md"
-            onClick={() => !isLoading && handleRoleSelection("lawyer")}
-          >
-            <div className="flex flex-col items-center text-center space-y-4">
-              <div className="p-4 rounded-full bg-purple-100">
-                <Scale className="h-12 w-12 text-purple-600" />
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">I'm a Lawyer</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Provide professional legal consultation services
-                </p>
-                <ul className="text-xs text-left space-y-2 text-muted-foreground">
-                  <li>✓ Create professional profile</li>
-                  <li>✓ Accept consultation requests</li>
-                  <li>✓ Chat with clients</li>
-                  <li>✓ Build your reputation</li>
-                </ul>
-              </div>
-              <Button
-                className="w-full"
-                variant="outline"
-                disabled={isLoading}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleRoleSelection("lawyer");
-                }}
-              >
-                {isLoading && selectedRole === "lawyer" ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Setting up...
-                  </>
-                ) : (
-                  "Continue as Lawyer"
-                )}
-              </Button>
-            </div>
-          </Card>
+          ))}
         </div>
-
-        <p className="text-xs text-center text-muted-foreground mt-4">
-          Don't worry, you can change this later in your settings
-        </p>
       </DialogContent>
     </Dialog>
   );

@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/auth/auth-provider';
 import { RoleSelectionDialog } from '@/components/auth/role-selection-dialog';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { AuthLayout } from '@/components/auth/auth-layout';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
@@ -27,7 +27,7 @@ export default function SignUpPage() {
     setIsLoading(true);
     try {
       await signUp(email, password);
-      router.push('/clarity');
+      router.push('/legal-lens');
     } catch (error: any) {
       toast({
         variant: 'destructive',
@@ -76,13 +76,7 @@ export default function SignUpPage() {
       open={showRoleSelection}
       onSelectRole={selectRole}
     />
-    <div className="flex items-center justify-center flex-1 py-12 px-4 sm:px-6 lg:px-8">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold">Create an Account</CardTitle>
-          <CardDescription>Get started with ClarityDocs for free.</CardDescription>
-        </CardHeader>
-        <CardContent>
+    <AuthLayout title="Create your account" description="Upload a document and read it in plain language.">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="email">Email address</Label>
@@ -112,31 +106,29 @@ export default function SignUpPage() {
               />
             </div>
 
-            <Button type="submit" className="w-full" disabled={isLoading || isGoogleLoading}>
-              {isLoading ? <Loader2 className="animate-spin" /> : 'Create Account'}
+            <Button type="submit" size="lg" className="w-full" disabled={isLoading || isGoogleLoading}>
+              {isLoading ? <Loader2 className="animate-spin" /> : 'Create account'}
             </Button>
           </form>
 
-          <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
-            </div>
+          <div className="my-6 flex items-center gap-3 text-sm text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            or
+            <span className="h-px flex-1 bg-border" />
           </div>
 
           <Button 
             type="button" 
             variant="outline" 
+            size="lg"
             className="w-full" 
             onClick={handleGoogleSignUp}
             disabled={isLoading || isGoogleLoading}
           >
             {isGoogleLoading ? (
-              <Loader2 className="animate-spin mr-2" />
+              <Loader2 className="animate-spin" />
             ) : (
-              <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24">
                 <path
                   d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                   fill="#4285F4"
@@ -162,13 +154,11 @@ export default function SignUpPage() {
             <p className="text-muted-foreground">
               Already have an account?{' '}
               <Link href="/sign-in" className="font-medium text-primary hover:underline">
-                Sign In
+                Sign in
               </Link>
             </p>
           </div>
-        </CardContent>
-      </Card>
-    </div>
+    </AuthLayout>
     </>
   );
 }

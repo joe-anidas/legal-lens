@@ -4,39 +4,37 @@
 import Link from 'next/link';
 import { useAuth } from '@/components/auth/auth-provider';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '../ui/skeleton';
 
 export default function GetStartedButton() {
   const { user, userRole, loading } = useAuth();
+  const { t } = useTranslation();
 
   if (loading) {
-    return <Skeleton className="h-11 w-[200px] rounded-md" />;
+    return <Skeleton className="h-12 w-40 rounded-lg" />;
   }
 
   // Determine href based on user role
   let href = '/sign-up';
-  let text = 'Get Started';
+  let text = t('common.createAccount');
 
   if (user) {
     if (userRole === 'admin') {
       href = '/dashboard/admin';
-      text = 'Go to Dashboard';
+      text = t('common.goToDashboard');
     } else if (userRole === 'lawyer') {
       href = '/dashboard/lawyer';
-      text = 'Go to Dashboard';
+      text = t('common.goToDashboard');
     } else {
-      href = '/clarity';
-      text = 'Upload Document';
+      href = '/legal-lens';
+      text = t('common.upload');
     }
   }
 
   return (
     <Button asChild size="lg">
-      <Link href={href}>
-        {text}
-        <ArrowRight className="ml-2 h-5 w-5" />
-      </Link>
+      <Link href={href}>{text}</Link>
     </Button>
   );
 }
