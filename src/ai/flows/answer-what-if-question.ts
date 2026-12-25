@@ -8,8 +8,8 @@
  * - AnswerWhatIfQuestionOutput - The return type for the function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { generateStructured } from '@/ai/gemini';
+import { z } from 'zod';
 
 const AnswerWhatIfQuestionInputSchema = z.object({
   documentText: z
@@ -31,36 +31,19 @@ export type AnswerWhatIfQuestionOutput = z.infer<
 export async function answerWhatIfQuestion(
   input: AnswerWhatIfQuestionInput
 ): Promise<AnswerWhatIfQuestionOutput> {
-  return answerWhatIfQuestionFlow(input);
+  return generateStructured(AnswerWhatIfQuestionOutputSchema, buildPrompt(input));
 }
 
-const prompt = ai.definePrompt({
-  name: 'answerWhatIfQuestionPrompt',
-  input: {schema: AnswerWhatIfQuestionInputSchema},
-  output: {schema: AnswerWhatIfQuestionOutputSchema},
-  prompt: `You are a helpful assistant who answers user questions based *only* on the provided document text. Your task is to analyze the user's "what-if" question and find the relevant information within the document to construct a clear and concise answer.
+const buildPrompt = (input: AnswerWhatIfQuestionInput) => `You are a helpful assistant who answers user questions based *only* on the provided document text. Your task is to analyze the user's "what-if" question and find the relevant information within the document to construct a clear and concise answer.
 
 If the document does not contain information to answer the question, state that clearly. Do not make up information or use external knowledge.
 
 User's Question:
-"{{{question}}}"
+"${input.question}"
 
 Document Text:
 ---
-{{{documentText}}}
+${input.documentText}
 ---
 
-Based on the document text, what is the answer to the user's question?`,
-});
-
-const answerWhatIfQuestionFlow = ai.defineFlow(
-  {
-    name: 'answerWhatIfQuestionFlow',
-    inputSchema: AnswerWhatIfQuestionInputSchema,
-    outputSchema: AnswerWhatIfQuestionOutputSchema,
-  },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
-  }
-);
+Based on the document text, what is the answer to the user's question?`;

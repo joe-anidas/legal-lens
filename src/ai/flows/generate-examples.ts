@@ -8,8 +8,8 @@
  * - GenerateExamplesOutput - The return type for the function.
  */
 
-import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { generateStructured } from '@/ai/gemini';
+import { z } from 'zod';
 
 const GenerateExamplesInputSchema = z.object({
   documentText: z
@@ -35,14 +35,10 @@ export type GenerateExamplesOutput = z.infer<
 export async function generateExamples(
   input: GenerateExamplesInput
 ): Promise<GenerateExamplesOutput> {
-  return generateExamplesFlow(input);
+  return generateStructured(GenerateExamplesOutputSchema, buildPrompt(input));
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateExamplesPrompt',
-  input: { schema: GenerateExamplesInputSchema },
-  output: { schema: GenerateExamplesOutputSchema },
-  prompt: `You are an expert at making complex legal text easy to understand. Your task is to analyze the provided document, identify key clauses that have real-world consequences for the user, and explain them with a simple, concrete example.
+const buildPrompt = (input: GenerateExamplesInput) => `You are an expert at making complex legal text easy to understand. Your task is to analyze the provided document, identify key clauses that have real-world consequences for the user, and explain them with a simple, concrete example.
 
 For each key clause you identify, provide the original clause text and a practical "real-life" scenario.
 
@@ -55,18 +51,5 @@ Example Format:
 
 Analyze the following document and generate these clause-to-example mappings:
 
-{{{documentText}}}
-  `,
-});
-
-const generateExamplesFlow = ai.defineFlow(
-  {
-    name: 'generateExamplesFlow',
-    inputSchema: GenerateExamplesInputSchema,
-    outputSchema: GenerateExamplesOutputSchema,
-  },
-  async input => {
-    const { output } = await prompt(input);
-    return output!;
-  }
-);
+${input.documentText}
+  `;

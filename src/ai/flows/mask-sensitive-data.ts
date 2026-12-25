@@ -11,9 +11,8 @@
  * - Dates of birth
  */
 
-import { ai } from '@/ai/genkit';
 import { maskSensitiveDataDLP } from '@/lib/dlp';
-import { z } from 'genkit';
+import { z } from 'zod';
 
 const MaskSensitiveDataInputSchema = z.object({
   documentText: z.string().describe('The original document text to be masked.'),
@@ -33,25 +32,14 @@ export type MaskSensitiveDataOutput = z.infer<typeof MaskSensitiveDataOutputSche
 export async function maskSensitiveData(
   input: MaskSensitiveDataInput
 ): Promise<MaskSensitiveDataOutput> {
-  return maskSensitiveDataFlow(input);
+  const { documentText } = input;
+
+  // Use Google Cloud DLP to mask sensitive data
+  // This addresses VULN-001 by avoiding sending raw PII to the LLM.
+  const { maskedText, maskedEntities } = await maskSensitiveDataDLP(documentText);
+
+  return {
+    maskedText,
+    maskedEntities,
+  };
 }
-
-const maskSensitiveDataFlow = ai.defineFlow(
-  {
-    name: 'maskSensitiveDataFlow',
-    inputSchema: MaskSensitiveDataInputSchema,
-    outputSchema: MaskSensitiveDataOutputSchema,
-  },
-  async (input) => {
-    const { documentText } = input;
-
-    // Use Google Cloud DLP to mask sensitive data
-    // This addresses VULN-001 by avoiding sending raw PII to the LLM.
-    const { maskedText, maskedEntities } = await maskSensitiveDataDLP(documentText);
-
-    return {
-      maskedText,
-      maskedEntities,
-    };
-  }
-);

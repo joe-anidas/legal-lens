@@ -8,8 +8,8 @@
  * - GeneratePlainLanguageSummaryOutput - The return type for the generatePlainLanguageSummary function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { generateStructured } from '@/ai/gemini';
+import { z } from 'zod';
 
 const GeneratePlainLanguageSummaryInputSchema = z.object({
   documentText: z
@@ -41,23 +41,19 @@ export type GeneratePlainLanguageSummaryOutput = z.infer<
 export async function generatePlainLanguageSummary(
   input: GeneratePlainLanguageSummaryInput
 ): Promise<GeneratePlainLanguageSummaryOutput> {
-  return generatePlainLanguageSummaryFlow(input);
+  return generateStructured(GeneratePlainLanguageSummaryOutputSchema, buildPrompt(input));
 }
 
-const prompt = ai.definePrompt({
-  name: 'generatePlainLanguageSummaryPrompt',
-  // The input schema is modified inside the flow, so we don't declare it here.
-  output: {schema: GeneratePlainLanguageSummaryOutputSchema},
-  prompt: `You are an expert legal professional skilled at simplifying complex documents. Your task is to do two things:
+const buildPrompt = (input: GeneratePlainLanguageSummaryInput) => `You are an expert legal professional skilled at simplifying complex documents. Your task is to do two things:
 1. Create a structured list of plain language key points. For each key point, provide a short, clear heading (as keyPoint) and a simple explanation (as description). Do not use markdown.
 2. Generate a list of "Do's" and "Don'ts" from the document. These should be short, direct statements about what the user can and cannot do.
 3. Extract the lock-in period, termination notice period, and the agreement's effective/start date as separate fields. For dates, return them in YYYY-MM-DD format.
 
-  {{#if agreementType}}
-  The user has specified that this is a "{{agreementType}}" document. Focus your summary on the most critical clauses for this type of agreement.
-  {{/if}}
+  ${input.agreementType ? `
+  The user has specified that this is a "${input.agreementType}" document. Focus your summary on the most critical clauses for this type of agreement.
+  ` : ''}
 
-  {{#if isRentalAgreement}}
+  ${input.agreementType === 'Rental Agreement' ? `
   **For this Rental Agreement, pay close attention to and summarize the following:**
   - **Effective Date:** When does the agreement start? Extract this to the effectiveDate field in YYYY-MM-DD format.
   - **Notice Period:** How much advance time is needed to terminate the agreement? Extract this to the noticePeriod field.
@@ -67,9 +63,9 @@ const prompt = ai.definePrompt({
   - **Maintenance Charges:** Who is responsible for what (tenant vs. landlord)?
   - **Use Restrictions:** Are there rules about subletting, pets, or commercial use?
   - **Penalty Clauses:** What are the fees for late rent or early termination?
-  {{/if}}
+  ` : ''}
 
-  {{#if isLoanAgreement}}
+  ${input.agreementType === 'Loan Agreement' ? `
   **For this Loan Agreement, pay close attention to and summarize the following:**
    - **Effective Date:** When does the loan agreement start? Extract this to the effectiveDate field in YYYY-MM-DD format.
   - **Interest Rate:** Is it fixed or floating? How is it compounded?
@@ -79,9 +75,9 @@ const prompt = ai.definePrompt({
   - **Default Terms:** What actions constitute a default, and what is the grace period?
   - **Penalty Charges:** What are the fees for late payments, bounced checks, or foreclosure?
   - **Lender's Rights:** Under what conditions can the lender repossess assets or take legal action?
-  {{/if}}
+  ` : ''}
 
-  {{#if isTermsOfService}}
+  ${input.agreementType === 'Terms of Service' ? `
   **For this Terms of Service, pay close attention to and summarize the following:**
   - **Effective Date:** When do these terms take effect? Extract this to the effectiveDate field in YYYY-MM-DD format.
   - **User Obligations:** What are you forbidden from doing (e.g., spam, illegal use)?
@@ -91,9 +87,9 @@ const prompt = ai.definePrompt({
   - **Limitation of Liability:** How does the provider limit their responsibility if things go wrong?
   - **Automatic Renewals/Subscriptions:** Are there auto-renewing charges? How can you cancel?
   - **Intellectual Property:** Who owns the content you upload?
-  {{/if}}
+  ` : ''}
 
-  {{#if isEmploymentContract}}
+  ${input.agreementType === 'Employment Contract' ? `
   **For this Employment Contract, pay close attention to and summarize the following:**
   - **Effective Date:** What is the start date of employment? Extract this to the effectiveDate field in YYYY-MM-DD format.
   - **Job Role & Responsibilities:** What is your official title and what are your key duties?
@@ -104,35 +100,9 @@ const prompt = ai.definePrompt({
   - **Benefits:** Are health insurance, retirement plans, or other perks included?
   - **Termination Conditions:** What are the reasons for termination with and without cause?
   - **Non-Compete / Moonlighting Clauses:** Are there restrictions on working for other companies during or after employment?
-  {{/if}}
+  ` : ''}
 
   Analyze the following document and provide the simplified summary and the lists of Do's and Don'ts.
 
-  {{{documentText}}}
-  `,
-});
-
-
-const generatePlainLanguageSummaryFlow = ai.defineFlow(
-  {
-    name: 'generatePlainLanguageSummaryFlow',
-    inputSchema: GeneratePlainLanguageSummaryInputSchema,
-    outputSchema: GeneratePlainLanguageSummaryOutputSchema,
-  },
-  async input => {
-    // Transform the input to be compatible with the simple Handlebars templating.
-    const promptInput: Record<string, any> = {
-      documentText: input.documentText,
-      agreementType: input.agreementType,
-    };
-    if (input.agreementType) {
-        if (input.agreementType === 'Rental Agreement') promptInput['isRentalAgreement'] = true;
-        if (input.agreementType === 'Loan Agreement') promptInput['isLoanAgreement'] = true;
-        if (input.agreementType === 'Terms of Service') promptInput['isTermsOfService'] = true;
-        if (input.agreementType === 'Employment Contract') promptInput['isEmploymentContract'] = true;
-    }
-    
-    const {output} = await prompt(promptInput);
-    return output!;
-  }
-);
+  ${input.documentText}
+  `;

@@ -8,8 +8,8 @@
  * - LookupTermDefinitionOutput - The return type for the lookupTermDefinition function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { generateStructured } from '@/ai/gemini';
+import { z } from 'zod';
 
 const LookupTermDefinitionInputSchema = z.object({
   term: z.string().describe('The term to look up.'),
@@ -23,29 +23,12 @@ const LookupTermDefinitionOutputSchema = z.object({
 export type LookupTermDefinitionOutput = z.infer<typeof LookupTermDefinitionOutputSchema>;
 
 export async function lookupTermDefinition(input: LookupTermDefinitionInput): Promise<LookupTermDefinitionOutput> {
-  return lookupTermDefinitionFlow(input);
+  return generateStructured(LookupTermDefinitionOutputSchema, buildPrompt(input));
 }
 
-const prompt = ai.definePrompt({
-  name: 'lookupTermDefinitionPrompt',
-  input: {schema: LookupTermDefinitionInputSchema},
-  output: {schema: LookupTermDefinitionOutputSchema},
-  prompt: `You are an expert in providing plain-language definitions for technical terms. Given the term and its context, provide a clear and concise definition that is easy to understand.
+const buildPrompt = (input: LookupTermDefinitionInput) => `You are an expert in providing plain-language definitions for technical terms. Given the term and its context, provide a clear and concise definition that is easy to understand.
 
-Term: {{{term}}}
-Context: {{{context}}}
+Term: ${input.term}
+Context: ${input.context}
 
-Definition:`,
-});
-
-const lookupTermDefinitionFlow = ai.defineFlow(
-  {
-    name: 'lookupTermDefinitionFlow',
-    inputSchema: LookupTermDefinitionInputSchema,
-    outputSchema: LookupTermDefinitionOutputSchema,
-  },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
-  }
-);
+Definition:`;

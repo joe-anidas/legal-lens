@@ -8,8 +8,8 @@
  * - GenerateRiskScoreOutput - The return type for the function.
  */
 
-import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { generateStructured } from '@/ai/gemini';
+import { z } from 'zod';
 
 const GenerateRiskScoreInputSchema = z.object({
   documentText: z
@@ -45,14 +45,10 @@ export type GenerateRiskScoreOutput = z.infer<
 export async function generateRiskScore(
   input: GenerateRiskScoreInput
 ): Promise<GenerateRiskScoreOutput> {
-  return generateRiskScoreFlow(input);
+  return generateStructured(GenerateRiskScoreOutputSchema, buildPrompt(input));
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateRiskScorePrompt',
-  // The input schema is modified inside the flow, so we don't declare it here.
-  output: { schema: GenerateRiskScoreOutputSchema },
-  prompt: `You are an expert legal analyst. Your task is to analyze the provided document and perform two main actions:
+const buildPrompt = (input: GenerateRiskScoreInput) => `You are an expert legal analyst. Your task is to analyze the provided document and perform two main actions:
 
 1.  **Calculate a "Risk Score"** for the primary user, from 0 (extremely risky) to 100 (very safe). The score should reflect how fair and safe the document is. A typical, standard agreement might score between 60 and 80.
 2.  **Perform a "Tone Analysis"** on key clauses. For each key clause, identify whether its tone is Friendly, Neutral, or Strict, and provide a brief explanation.
@@ -62,57 +58,32 @@ After determining the score, you must provide:
 - **A breakdown of the score**, listing specific positive (fair/protective) and negative (risky/unfavorable) clauses.
 - **The Tone Analysis results**, including the original clause, its detected tone, and an explanation.
 
-{{#if agreementType}}
-This is a "{{agreementType}}", so evaluate the risks and fairness based on standards for this type of document.
+${input.agreementType ? `
+This is a "${input.agreementType}", so evaluate the risks and fairness based on standards for this type of document.
 
-{{#if isRentalAgreement}}
+${input.agreementType === 'Rental Agreement' ? `
 **For this Rental Agreement, focus on:**
 - Security Deposit, Rent Escalation, Maintenance, Use Restrictions, Penalties.
-{{/if}}
+` : ''}
 
-{{#if isLoanAgreement}}
+${input.agreementType === 'Loan Agreement' ? `
 **For this Loan Agreement, focus on:**
 - Interest Rate, Prepayment Rules, Collateral, Default Terms, Penalty Charges.
-{{/if}}
+` : ''}
 
-{{#if isTermsOfService}}
+${input.agreementType === 'Terms of Service' ? `
 **For this Terms of Service, focus on:**
 - Data Usage, Termination Rights, Limitation of Liability, Dispute Resolution.
-{{/if}}
+` : ''}
 
-{{#if isEmploymentContract}}
+${input.agreementType === 'Employment Contract' ? `
 **For this Employment Contract, focus on:**
 - Notice Period, Termination Conditions, Non-Compete Clauses, Intellectual Property.
-{{/if}}
+` : ''}
 
-{{/if}}
+` : ''}
 
 Analyze the following document and generate the risk score, breakdown, and tone analysis:
 
-{{{documentText}}}
-  `,
-});
-
-const generateRiskScoreFlow = ai.defineFlow(
-  {
-    name: 'generateRiskScoreFlow',
-    inputSchema: GenerateRiskScoreInputSchema,
-    outputSchema: GenerateRiskScoreOutputSchema,
-  },
-  async input => {
-    // Transform the input to be compatible with the simple Handlebars templating.
-    const promptInput: Record<string, any> = {
-      documentText: input.documentText,
-      agreementType: input.agreementType,
-    };
-    if (input.agreementType) {
-        if (input.agreementType === 'Rental Agreement') promptInput['isRentalAgreement'] = true;
-        if (input.agreementType === 'Loan Agreement') promptInput['isLoanAgreement'] = true;
-        if (input.agreementType === 'Terms of Service') promptInput['isTermsOfService'] = true;
-        if (input.agreementType === 'Employment Contract') promptInput['isEmploymentContract'] = true;
-    }
-
-    const { output } = await prompt(promptInput);
-    return output!;
-  }
-);
+${input.documentText}
+  `;

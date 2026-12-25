@@ -8,8 +8,8 @@
  * - GenerateNegotiationSuggestionsOutput - The return type for the function.
  */
 
-import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { generateStructured } from '@/ai/gemini';
+import { z } from 'zod';
 
 const GenerateNegotiationSuggestionsInputSchema = z.object({
   documentText: z
@@ -35,14 +35,10 @@ export type GenerateNegotiationSuggestionsOutput = z.infer<
 export async function generateNegotiationSuggestions(
   input: GenerateNegotiationSuggestionsInput
 ): Promise<GenerateNegotiationSuggestionsOutput> {
-  return generateNegotiationSuggestionsFlow(input);
+  return generateStructured(GenerateNegotiationSuggestionsOutputSchema, buildPrompt(input));
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateNegotiationSuggestionsPrompt',
-  input: { schema: GenerateNegotiationSuggestionsInputSchema },
-  output: { schema: GenerateNegotiationSuggestionsOutputSchema },
-  prompt: `You are an expert negotiation coach. Your task is to analyze the provided document, identify clauses that are unfavorable, one-sided, or risky for the primary user, and provide a polite, constructive suggestion for how to negotiate a better term.
+const buildPrompt = (input: GenerateNegotiationSuggestionsInput) => `You are an expert negotiation coach. Your task is to analyze the provided document, identify clauses that are unfavorable, one-sided, or risky for the primary user, and provide a polite, constructive suggestion for how to negotiate a better term.
 
 Focus on clauses related to:
 - Penalties and fines
@@ -63,18 +59,5 @@ Example Format:
 
 Analyze the following document and generate negotiation suggestions:
 
-{{{documentText}}}
-  `,
-});
-
-const generateNegotiationSuggestionsFlow = ai.defineFlow(
-  {
-    name: 'generateNegotiationSuggestionsFlow',
-    inputSchema: GenerateNegotiationSuggestionsInputSchema,
-    outputSchema: GenerateNegotiationSuggestionsOutputSchema,
-  },
-  async input => {
-    const { output } = await prompt(input);
-    return output!;
-  }
-);
+${input.documentText}
+  `;

@@ -8,8 +8,8 @@
  * - GenerateContractTimelineOutput - The return type for the function.
  */
 
-import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { generateStructured } from '@/ai/gemini';
+import { z } from 'zod';
 
 const GenerateContractTimelineInputSchema = z.object({
   documentText: z
@@ -36,14 +36,14 @@ export type GenerateContractTimelineOutput = z.infer<
 export async function generateContractTimeline(
   input: GenerateContractTimelineInput
 ): Promise<GenerateContractTimelineOutput> {
-  return generateContractTimelineFlow(input);
+  const output = await generateStructured(GenerateContractTimelineOutputSchema, buildPrompt(input));
+
+  // Sort the timeline by date just in case the model didn't
+  output.timeline.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  return output;
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateContractTimelinePrompt',
-  // The input schema is modified inside the flow, so we don't declare it here.
-  output: { schema: GenerateContractTimelineOutputSchema },
-  prompt: `You are an expert legal assistant specializing in contract management. Your task is to meticulously analyze the provided document and extract all key dates, deadlines, and recurring events to create a comprehensive, chronological timeline.
+const buildPrompt = (input: GenerateContractTimelineInput) => `You are an expert legal assistant specializing in contract management. Your task is to meticulously analyze the provided document and extract all key dates, deadlines, and recurring events to create a comprehensive, chronological timeline.
 
 Identify dates related to the following categories:
 
@@ -65,9 +65,9 @@ Identify dates related to the following categories:
 - Deadlines to opt-out of an auto-renewal
 - Probation Period End Dates
 
-{{#if agreementType}}
-This is a "{{agreementType}}", so pay special attention to dates commonly found in this type of document.
-{{/if}}
+${input.agreementType ? `
+This is a "${input.agreementType}", so pay special attention to dates commonly found in this type of document.
+` : ''}
 
 For each event you identify, provide the specific date in YYYY-MM-DD format and a concise description of the event.
 
@@ -75,30 +75,5 @@ Return all identified events as a single list, sorted chronologically with the e
 
 Analyze the following document and generate the timeline:
 
-{{{documentText}}}
-  `,
-});
-
-const generateContractTimelineFlow = ai.defineFlow(
-  {
-    name: 'generateContractTimelineFlow',
-    inputSchema: GenerateContractTimelineInputSchema,
-    outputSchema: GenerateContractTimelineOutputSchema,
-  },
-  async input => {
-    // Transform the input to be compatible with the simple Handlebars templating.
-    const promptInput: Record<string, any> = {
-      documentText: input.documentText,
-      agreementType: input.agreementType,
-    };
-
-    const { output } = await prompt(promptInput);
-    
-    // Sort the timeline by date just in case the model didn't
-    if (output?.timeline) {
-        output.timeline.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-    }
-    
-    return output!;
-  }
-);
+${input.documentText}
+  `;
